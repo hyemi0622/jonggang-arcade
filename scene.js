@@ -18,8 +18,8 @@
 
   const room = new Image();
   const lecturer = new Image();
-  room.src = "./assets/lecture-room.webp";
-  lecturer.src = "./assets/lecturer.webp";
+  room.src = "./assets/lecture-room.webp?v=7";
+  lecturer.src = "./assets/lecturer.webp?v=7";
 
   function findFrames() {
     // Trim each transparent pose independently so both pairs of shoes meet the same floor.
@@ -124,7 +124,7 @@
       teacherX, teacherY, teacherHeight, aimX, aimY,
       handX: x + drawWidth * layout.handX, handY: y + drawHeight * layout.handY
     };
-    stage.style.backgroundImage = 'url("./assets/lecture-room.webp")';
+    stage.style.backgroundImage = 'url("./assets/lecture-room.webp?v=7")';
     stage.style.backgroundSize = drawWidth + "px " + drawHeight + "px";
     stage.style.backgroundPosition = x + "px " + y + "px";
     stage.style.setProperty("--aim-x", (100 * aimX / width) + "%");
