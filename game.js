@@ -6,7 +6,7 @@
     stage: el("stage"), controls: el("controls"), hits: el("hits"), pips: Array.from(el("pips").children), time: el("time"),
     target: el("target"), action: el("action"),
     actionText: el("action-text"),
-    sound: el("sound"), voice: el("voice"),
+    sound: el("sound"), voice: el("voice"), music: el("music"),
     result: el("result"), resultTitle: el("result-title"), resultLabel: el("result-label"),
     resultCopy: el("result-copy")
   };
@@ -48,6 +48,14 @@
 
   function updateSound() {
     ui.sound.setAttribute("aria-pressed", String(soundEnabled));
+  }
+
+  function syncMusic() {
+    if (!soundEnabled || mode !== "playing" || document.hidden) {
+      ui.music.pause();
+    } else if (ui.music.paused) {
+      ui.music.play().catch(() => {});
+    }
   }
 
   function readyAudio() {
@@ -198,6 +206,8 @@
     stopVoice();
     readyAudio();
     mode = "playing";
+    try { ui.music.currentTime = 0; } catch {}
+    syncMusic();
     looking = false;
     ui.stage.dataset.look = "board";
     shots = 0;
@@ -235,6 +245,7 @@
 
   function finish(kind) {
     mode = kind;
+    syncMusic();
     impactAt = Infinity;
     heldPointer = null;
     ui.target.hidden = true;
@@ -250,6 +261,7 @@
     if (!event.isPrimary || event.button !== 0) return;
     if (event.currentTarget === ui.action) actionPointerShot = mode === "playing";
     if (mode !== "playing") return;
+    syncMusic();
     event.currentTarget.setPointerCapture(event.pointerId);
     heldPointer = event.pointerId;
     const now = performance.now();
@@ -263,6 +275,7 @@
 
   function keyboardShot(event) {
     if (event.detail !== 0) return;
+    syncMusic();
     const now = performance.now();
     advance(now);
     launch(now);
@@ -288,11 +301,13 @@
     soundEnabled = !soundEnabled;
     if (soundEnabled) readyAudio();
     else stopVoice();
+    syncMusic();
     updateSound();
     try { localStorage.setItem(storageKey, JSON.stringify({ ...savedSettings, sound: soundEnabled })); } catch {}
   });
   document.addEventListener("visibilitychange", () => {
     if (mode !== "playing") return;
+    syncMusic();
     const now = performance.now();
     if (document.hidden) {
       heldPointer = null;

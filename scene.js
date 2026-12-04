@@ -3,13 +3,16 @@
 (() => {
   const canvas = document.getElementById("scene");
   const ctx = canvas.getContext("2d");
-  const width = canvas.width;
+  const width = 368;
   const stage = document.getElementById("stage");
   const roomHeight = 263;
+  const viewport = window.visualViewport;
+  const initialZoom = viewport ? viewport.scale : 1;
+  const inKakaoTalk = /KAKAOTALK/i.test(navigator.userAgent);
+  let height = 0;
   let top = 0;
   let desk = 270;
   const backdrop = document.createElement("canvas");
-  backdrop.width = width;
   const bg = backdrop.getContext("2d");
   let pen = bg;
 
@@ -42,7 +45,7 @@
     box(0, 164, width, 5, "#b0b4a7");
     box(0, 168, width, 1, "#7c8273");
     const floorTop = 169;
-    const floorBottom = canvas.height - top;
+    const floorBottom = height - top;
     box(0, floorTop, width, floorBottom - floorTop, "#d4cbbb");
     for (const x of [26, 85, 144, 203, 263, 322]) {
       const slope = (x - 184) / 106;
@@ -203,43 +206,57 @@
   }
 
   function player(extension) {
-    const ink = "#34383a";
-    const originX = 158;
-    const originY = desk + 27;
-    const tipX = Math.round(originX + 59 * extension);
+    const ink = "#30383d";
+    const handLift = Math.round(extension * 4);
+    const originX = 166;
+    const originY = desk + 26 - handLift;
+    const tipX = Math.round(originX + 51 * extension);
     const tipY = Math.round(originY + (183 - originY) * extension);
 
     pen.save();
     pen.translate(0, desk);
-    // Short blocks of shade give the hair, sleeve and chair separate silhouettes.
-    shape(ink, [61, 94, 63, 65, 72, 56, 108, 55, 128, 61, 136, 72, 133, 90, 118, 99]);
-    shape("#4c5669", [66, 91, 67, 69, 77, 62, 108, 60, 127, 66, 131, 74, 128, 86, 117, 94]);
-    shape(ink, [62, 62, 62, 43, 66, 34, 74, 29, 89, 24, 105, 23, 115, 27, 123, 33, 127, 46, 122, 66, 95, 73, 72, 71]);
-    shape("#5d7e98", [66, 60, 66, 45, 70, 36, 78, 32, 91, 29, 103, 27, 114, 30, 120, 36, 124, 46, 119, 62, 94, 69, 73, 67]);
-    shape("#8caabd", [67, 46, 73, 37, 83, 33, 97, 33, 107, 36, 116, 34, 120, 39, 102, 43, 84, 41, 73, 47]);
-    shape("#48657d", [73, 49, 77, 46, 82, 52, 83, 63, 96, 65, 116, 60, 116, 65, 94, 70, 72, 68]);
-    shape(ink, [86, 17, 85, 6, 90, -7, 100, -12, 112, -11, 121, -6, 125, 2, 124, 15, 121, 20, 119, 29, 110, 35, 94, 32]);
-    shape("#e4a17c", [91, 14, 91, 4, 95, -3, 106, -7, 115, -4, 121, 2, 121, 14, 124, 17, 121, 20, 117, 28, 109, 32, 96, 28]);
-    shape("#383740", [87, 10, 86, 3, 91, -8, 99, -10, 101, -14, 114, -12, 123, -7, 126, 1, 123, 8, 118, 9, 118, 15, 113, 18, 110, 24, 102, 26, 94, 22, 92, 16]);
-    shape("#58565a", [91, 1, 97, -6, 104, -7, 110, -10, 119, -6, 121, -3, 112, -5, 108, -1, 101, -2, 96, 2]);
-    box(115, 13, 4, 6, "#f2ad87");
-    box(116, 17, 2, 1, "#ad765c");
-    box(101, 28, 12, 3, "#ba806b");
-    line("#405c71", 2, [94, 32, 104, 35, 116, 30]);
 
-    const elbowY = extension > 0 ? 34 : 39;
-    line(ink, 13, [113, 43, 131, elbowY, 153, 30]);
-    line("#7a9ab3", 8, [113, 43, 131, elbowY, 152, 30]);
-    line("#a1b9cb", 2, [121, 40, 131, elbowY - 2, 147, 31]);
-    line("#41627a", 3, [146, 28, 149, 34]);
-    box(151, 26, 9, 8, "#edaf87");
+    // Trousers and the part of the chair below the desk sit behind the jacket.
+    shape(ink, [135, 76, 145, 76, 143, 88, 145, 96, 153, 98, 154, 102, 149, 104, 135, 103, 132, 100, 136, 95, 133, 86]);
+    shape("#555b65", [136, 79, 142, 79, 140, 88, 142, 96, 137, 98, 138, 94, 135, 85]);
+    shape("#62655c", [136, 98, 143, 98, 150, 100, 150, 102, 137, 101]);
+    shape(ink, [76, 63, 111, 58, 125, 62, 140, 65, 148, 73, 146, 91, 137, 94, 132, 83, 110, 84, 87, 92, 74, 86]);
+    shape("#555b65", [79, 67, 111, 62, 128, 66, 143, 73, 142, 84, 135, 82, 132, 77, 108, 78, 87, 87, 78, 84]);
+    box(67, 86, 4, 20, "#62675f");
+    box(112, 86, 4, 18, "#62675f");
 
-    // Chair back overlaps the torso, below the shoulders.
-    shape(ink, [57, 69, 62, 61, 73, 57, 109, 57, 121, 61, 125, 69, 124, 94, 119, 102, 67, 103, 60, 97]);
-    shape("#68746d", [61, 70, 66, 63, 74, 61, 108, 61, 119, 65, 122, 71, 119, 93, 115, 98, 70, 99, 64, 94]);
-    line("#889488", 2, [66, 71, 73, 66, 106, 66, 116, 70]);
-    line("#455951", 2, [74, 84, 84, 86, 105, 86, 113, 84]);
-    line("#455951", 2, [73, 90, 86, 92, 104, 92, 112, 90]);
+    // The student's back leans toward the desk, with a collar around the neck.
+    shape(ink, [70, 68, 70, 50, 76, 38, 85, 31, 100, 23, 123, 21, 133, 26, 139, 36, 136, 56, 126, 68, 112, 77, 87, 79, 76, 75]);
+    shape("#5b7f98", [74, 66, 74, 51, 80, 40, 87, 34, 102, 27, 123, 25, 131, 29, 135, 37, 132, 54, 123, 65, 111, 73, 89, 75, 78, 71]);
+    shape("#82a4ba", [77, 49, 83, 39, 90, 35, 104, 29, 119, 27, 129, 32, 120, 35, 106, 34, 94, 40, 84, 43]);
+    line("#4a697f", 2, [86, 51, 84, 59, 88, 67, 104, 69, 116, 65]);
+
+    shape(ink, [101, 21, 101, 11, 107, 7, 126, 10, 128, 24, 123, 29, 111, 33, 102, 29]);
+    shape("#c58e71", [104, 21, 104, 13, 109, 10, 124, 13, 125, 23, 120, 27, 111, 29, 105, 27]);
+    line("#3e6075", 2, [100, 26, 110, 32, 119, 30, 127, 25]);
+
+    // Rear three-quarter view: the eye and nose sit above the cheek, with the ear behind.
+    shape(ink, [96, 13, 93, 4, 94, -5, 100, -15, 112, -21, 126, -20, 137, -13, 141, -4, 140, 3, 144, 9, 140, 13, 139, 20, 134, 25, 125, 28, 112, 25, 101, 23]);
+    shape("#e5a985", [100, 12, 98, 3, 100, -6, 108, -13, 123, -16, 134, -10, 138, -3, 137, 4, 141, 9, 137, 12, 136, 19, 132, 23, 124, 25, 111, 22, 103, 20]);
+    shape("#373843", [95, 7, 95, -5, 101, -15, 110, -18, 114, -23, 119, -20, 128, -22, 137, -15, 142, -8, 142, -1, 136, -2, 131, 1, 130, 8, 125, 8, 121, 14, 113, 20, 107, 21, 101, 18, 98, 12]);
+    shape("#515563", [98, -4, 104, -12, 112, -15, 118, -14, 127, -17, 135, -13, 137, -10, 129, -12, 124, -9, 116, -10, 107, -6, 101, -2]);
+    box(125, 9, 5, 7, "#f2b18b");
+    box(126, 13, 2, 2, "#b77761");
+    box(134, 6, 3, 2, "#493b3d");
+    box(134, 17, 3, 1, "#9e6756");
+
+    // Bent sleeve and wrist follow the desk edge as the toy extends.
+    line(ink, 15, [123, 35, 137, 45 - handLift, 160, 28 - handLift]);
+    line("#789cb5", 10, [123, 35, 137, 45 - handLift, 158, 28 - handLift]);
+    line("#a2bdca", 2, [128, 35, 137, 41 - handLift, 153, 30 - handLift]);
+    line("#47667c", 3, [153, 25 - handLift, 157, 31 - handLift]);
+    shape("#e4a580", [156, 23 - handLift, 162, 20 - handLift, 167, 22 - handLift, 166, 28 - handLift, 160, 31 - handLift, 157, 28 - handLift]);
+
+    // The chair back overlaps the hips and lower back, leaving the shoulder line visible.
+    shape(ink, [59, 69, 65, 62, 74, 59, 105, 59, 117, 63, 121, 70, 120, 92, 115, 98, 68, 99, 61, 95]);
+    shape("#6a7770", [63, 70, 68, 65, 76, 63, 104, 63, 115, 67, 118, 71, 116, 90, 112, 94, 70, 95, 65, 92]);
+    line("#8e9b90", 2, [68, 72, 76, 67, 105, 67, 113, 71]);
+    line("#4b5b54", 2, [75, 84, 84, 86, 102, 86, 111, 84]);
     pen.restore();
 
     // A spring glove on the student's hand, with its coil visible only as it extends.
@@ -274,7 +291,6 @@
   }
 
   function fillPortrait() {
-    const height = canvas.height;
     pen = bg;
     box(0, 0, width, height, "#f7f5ed");
     const ceiling = Math.min(top - 3, Math.round(height * 0.31));
@@ -316,7 +332,7 @@
   let pose = { look: "safe", age: Infinity, impact: false, caught: false };
   function render() {
     const { look, age, impact, caught } = pose;
-    ctx.drawImage(backdrop, 0, 0);
+    ctx.drawImage(backdrop, 0, 0, width, height);
     pen.save();
     pen.translate(0, top);
     const extension = age < 187 ? Math.max(0, Math.min(1, age / 79, (187 - age) / 97)) : 0;
@@ -332,7 +348,7 @@
       pen.fillText("콕!", 231, 172);
     }
     if (caught) {
-      box(0, -top, width, canvas.height, "#bb46351a");
+      box(0, -top, width, height, "#bb46351a");
       shape("#2d3135", [221, 46, 242, 43, 252, 52, 248, 66, 234, 68, 222, 76, 224, 65, 218, 59]);
       shape("#ffdb83", [224, 49, 241, 46, 248, 53, 245, 63, 233, 64, 226, 70, 228, 63, 221, 58]);
       box(233, 49, 4, 8, "#512d4c");
@@ -342,11 +358,17 @@
   }
 
   function sizeScene() {
-    const height = Math.max(roomHeight, Math.min(950, Math.round(stage.clientHeight * width / Math.max(1, stage.clientWidth))));
-    if (height === backdrop.height && backdrop.dataset.ready) return;
-    canvas.height = height;
-    backdrop.height = height;
-    backdrop.dataset.ready = "yes";
+    const cssWidth = Math.max(1, stage.clientWidth);
+    const cssHeight = Math.max(1, stage.clientHeight);
+    const density = Math.min(3, window.devicePixelRatio || 1);
+    const pixelWidth = Math.round(cssWidth * density);
+    const pixelHeight = Math.round(cssHeight * density);
+    if (height && canvas.width === pixelWidth && canvas.height === pixelHeight) return;
+    height = Math.max(roomHeight, Math.min(950, Math.round(cssHeight * width / cssWidth)));
+    canvas.width = backdrop.width = pixelWidth;
+    canvas.height = backdrop.height = pixelHeight;
+    ctx.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+    bg.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
     const foregroundHeight = 166;
     const aisle = Math.min(53, 34 + Math.max(0, Math.round((height - 550) * 0.11)));
     top = Math.max(0, height - foregroundHeight - 205 - aisle);
@@ -357,8 +379,15 @@
   }
 
   function sizeScreen() {
-    const height = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    document.documentElement.style.setProperty("--screen-height", Math.floor(height) + "px");
+    // Leave the composition alone during pinch zoom, but recalculate when browser bars resize.
+    if (viewport && viewport.scale > initialZoom + .025) return;
+    const root = document.documentElement;
+    const screenWidth = viewport ? Math.min(root.clientWidth || innerWidth, viewport.width) : innerWidth;
+    const screenHeight = viewport ? viewport.height : innerHeight;
+    if (!screenWidth || !screenHeight) return;
+    root.style.setProperty("--screen-width", Math.floor(screenWidth) + "px");
+    root.style.setProperty("--screen-height", Math.floor(screenHeight) + "px");
+    stage.toggleAttribute("data-compact", inKakaoTalk || screenWidth <= 390 || screenHeight <= 575);
     sizeScene();
   }
 
@@ -374,5 +403,5 @@
     }).catch(() => {});
   }
   window.addEventListener("resize", sizeScreen);
-  if (window.visualViewport) window.visualViewport.addEventListener("resize", sizeScreen);
+  if (viewport) viewport.addEventListener("resize", sizeScreen);
 })();
