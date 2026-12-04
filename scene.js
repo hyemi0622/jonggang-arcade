@@ -41,12 +41,18 @@
     box(0, 35, width, 7, "#655376");
     box(0, 144, width, 28, "#3d3256");
     box(0, 147, width, 3, "#6a5476");
-    shape("#725570", [0, 169, 368, 169, 368, 263, 0, 263]);
-    shape("#806179", [19, 172, 343, 172, 368, 262, 0, 262]);
+    const floorTop = 169;
+    const floorBottom = canvas.height - top;
+    box(0, floorTop, width, floorBottom - floorTop, "#806179");
     for (const x of [26, 85, 144, 203, 263, 322]) {
-      line("#614861", 1, [x, 172, 184 + (x - 184) * 1.9, 263]);
+      const slope = (x - 184) / 106;
+      line("#644963", 1, [x, floorTop, x + (floorBottom - floorTop) * slope, floorBottom]);
     }
-    for (const y of [178, 189, 205, 230]) box(0, y, 368, 1, "#644963");
+    let spacing = 6;
+    for (let y = floorTop + spacing; y < floorBottom; y += spacing) {
+      box(0, y, width, 1, "#644963");
+      spacing = Math.round(spacing * 1.28);
+    }
     // Window with an evening sky and the campus across the street.
     box(267, 40, 82, 103, "#231d3b");
     box(271, 44, 74, 94, "#a385b4");
@@ -277,16 +283,6 @@
     pen.save();
     pen.translate(0, top);
     classroom();
-    const depth = height - top - roomHeight;
-    if (depth > 0) {
-      shape("#644964", [0, 262, 368, 262, 368, roomHeight + depth, 0, roomHeight + depth]);
-      shape("#775770", [128, 262, 277, 262, 251, roomHeight + depth, 158, roomHeight + depth]);
-      for (const x of [138, 181, 223, 267]) {
-        line("#60455e", 1, [x, 262, 203 + (x - 203) * 1.25, roomHeight + depth]);
-      }
-      for (let y = 279; y < roomHeight + depth; y += 25) box(0, y, width, 1, "#583e59");
-
-    }
     pen.restore();
     pen = ctx;
   }

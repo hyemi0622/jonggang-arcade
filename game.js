@@ -4,7 +4,7 @@
   const el = (id) => document.getElementById(id);
   const ui = {
     stage: el("stage"), controls: el("controls"), hits: el("hits"), pips: Array.from(el("pips").children), time: el("time"),
-    target: el("target"), combo: el("combo"), hint: el("hint"), action: el("action"),
+    target: el("target"), combo: el("combo"), action: el("action"),
     actionText: el("action-text"),
     sound: el("sound"), voice: el("voice"),
     result: el("result"), resultTitle: el("result-title"), resultLabel: el("result-label"),
@@ -242,7 +242,6 @@
     updateHits();
     updateTime(duration);
     ui.result.hidden = true;
-    ui.hint.hidden = true;
     ui.target.hidden = false;
     ui.target.disabled = false;
     ui.controls.dataset.mode = "play";

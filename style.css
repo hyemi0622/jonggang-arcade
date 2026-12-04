@@ -92,11 +92,11 @@ button:focus-visible { outline: 3px solid #fff5c9; outline-offset: 3px; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: 5px 8px;
+  gap: 8px;
 }
 .action {
   grid-column: 2;
-  grid-row: 1 / span 2;
+  grid-row: 1;
   justify-self: end;
   min-width: 110px;
   min-height: 53px;
@@ -122,16 +122,7 @@ button:focus-visible { outline: 3px solid #fff5c9; outline-offset: 3px; }
   font-size: 19px;
 }
 .controls[data-mode="play"] .action:active { box-shadow: inset 0 3px #e1967e, 0 2px #803f4c, 0 4px #38243a; }
-#hint {
-  grid-column: 1;
-  margin: 0 0 0 3px;
-  color: #f5e7ca;
-  text-shadow: 1px 2px #362741;
-  font-size: 12px;
-  line-height: 1.35;
-  font-weight: 800;
-}
-.best { grid-column: 1; margin: 0 0 0 3px; color: #e8d6c5; text-shadow: 1px 2px #35263f; font-size: 11px; font-weight: 750; }
+.best { grid-column: 1; grid-row: 1; margin: 0 0 0 3px; color: #e8d6c5; text-shadow: 1px 2px #35263f; font-size: 11px; font-weight: 750; }
 .best span { margin: 0 3px; }
 .best strong { color: var(--paper); font-variant-numeric: tabular-nums; }
 .controls[data-mode="play"] .best { display: none; }
