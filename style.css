@@ -1,6 +1,14 @@
+@font-face {
+  font-family: Galmuri11;
+  src: url("./assets/Galmuri11.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   color-scheme: light;
-  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-family: Galmuri11, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-synthesis: none;
   color: #222722;
   background: #f2f3f0;
   -webkit-text-size-adjust: 100%;
@@ -91,7 +99,7 @@ button:focus-visible { outline: 2px solid #3e765f; outline-offset: 3px; }
 .result { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; padding: 65px 19px 79px; background: #29342e73; }
 .result-card { display: grid; gap: 8px; min-width: min(254px, 100%); max-width: 100%; padding: 20px 15px; text-align: center; background: #fff; border: 1px solid #c4cbc0; box-shadow: 0 10px 26px #20261f35; }
 .result-label { color: #364f3d; font-size: 13px; font-weight: 820; }
-.result-card strong { font-size: clamp(26px, 7.6vw, 41px); line-height: 1.18; letter-spacing: -.06em; }
+.result-card strong { font-size: clamp(26px, 7.6vw, 41px); line-height: 1.18; letter-spacing: -.025em; }
 .result-copy { color: #545952; font-size: 14px; font-weight: 700; line-height: 1.45; }
 .result[data-kind="caught"] .result-card {
   min-width: min(263px, 100%);
@@ -112,7 +120,7 @@ button:focus-visible { outline: 2px solid #3e765f; outline-offset: 3px; }
   border: 4px double #ac3437;
   border-radius: 4px;
   color: #ac3437;
-  font: 900 58px/.95 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 58px/.95 Galmuri11, ui-monospace, SFMono-Regular, Menlo, monospace;
   transform: rotate(-12deg);
   animation: stamp-in 210ms 185ms cubic-bezier(.12,.76,.43,1.2) both;
 }

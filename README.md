@@ -11,3 +11,5 @@
 ## 그래픽
 
 강의실과 캐릭터의 픽셀 그림은 `scene.js`에서 Canvas로 그립니다.
+
+한글 픽셀 글꼴은 [Galmuri11](https://github.com/quiple/galmuri)을 사용합니다. 웹용 파일은 게임에 필요한 글자만 담았으며 라이선스는 `assets/Galmuri-OFL.txt`에 있습니다.

@@ -79,7 +79,7 @@
       box(x, y, w, 2, "#567567");
     }
     pen.fillStyle = "#eee9ca";
-    pen.font = 'bold 16px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    pen.font = '16px Galmuri11, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
     pen.fillText("기말 강의", 39, 76);
     line("#e9dcb6", 1, [39, 84, 56, 82, 73, 83, 98, 81]);
     line("#d6d9b9", 1, [116, 73, 119, 67, 123, 80, 128, 66, 132, 77, 139, 75]);
@@ -325,7 +325,7 @@
     player(extension);
     if (impact && age >= 88 && age < 175) {
       spark(age < 124 ? 1 : 0.67);
-      pen.font = '900 17px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+      pen.font = '17px Galmuri11, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
       pen.fillStyle = "#281d34";
       pen.fillText("콕!", 232, 174);
       pen.fillStyle = "#ffe58b";
@@ -367,6 +367,12 @@
     render();
   };
   sizeScreen();
+  if (document.fonts) {
+    document.fonts.load("16px Galmuri11", "기말 강의콕!").then(() => {
+      fillPortrait();
+      render();
+    }).catch(() => {});
+  }
   window.addEventListener("resize", sizeScreen);
   if (window.visualViewport) window.visualViewport.addEventListener("resize", sizeScreen);
 })();
