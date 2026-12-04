@@ -73,44 +73,44 @@
   function classroom() {
     const floorTop = 170;
     const floorBottom = height - top;
-    box(0, 0, width, floorTop, "#f5f2e2");
-    box(0, 146, width, 18, "#ebe8d6");
-    box(0, 162, width, 4, "#b8baa6");
-    box(0, 166, width, 4, "#878e7e");
-    box(0, floorTop, width, floorBottom - floorTop, "#d1cbb7");
+    box(0, 0, width, floorTop, "#f2efe5");
+    box(0, 146, width, 18, "#e9e5d8");
+    box(0, 162, width, 4, "#c2c1b2");
+    box(0, 166, width, 4, "#a2a396");
+    box(0, floorTop, width, floorBottom - floorTop, "#d8d0c2");
 
     let spacing = 8;
     for (let y = floorTop + spacing; y < floorBottom; y += spacing) {
-      box(0, y, width, 2, "#c0b9a3");
+      box(0, y, width, 2, "#cfc6b7");
       spacing = Math.round(spacing * 1.33);
     }
     for (const x of [25, 80, 134, 189, 244, 300, 355]) {
       const slope = (x - 184) / 117;
-      line("#bfb8a3", 2, [x, floorTop, x + (floorBottom - floorTop) * slope, floorBottom]);
+      line("#cdc5b7", 2, [x, floorTop, x + (floorBottom - floorTop) * slope, floorBottom]);
     }
-    for (let y = 187; y < floorBottom - 8; y += 18) {
-      for (let x = ((y * 7) % 37) + 10; x < width - 10; x += 51) {
-        box(x, y, 4, 2, "#c9c2ab");
-        box(x + 5, y + 2, 2, 2, "#d9d1bb");
+    for (let y = 193; y < floorBottom - 8; y += 26) {
+      for (let x = ((y * 7) % 37) + 10; x < width - 10; x += 66) {
+        box(x, y, 4, 2, "#d2c9b9");
+        box(x + 5, y + 2, 2, 2, "#dfd7c8");
       }
     }
 
     // Afternoon light and broad silhouettes on the same floor tiles.
-    shape("#fff5cf50", [331, 166, 351, 166, 303, 238, 253, 238]);
-    shape("#fff7d347", [303, 167, 323, 167, 251, 238, 222, 238]);
+    shape("#fff2d544", [331, 166, 351, 166, 303, 238, 253, 238]);
+    shape("#fff2d535", [303, 167, 323, 167, 251, 238, 222, 238]);
     box(174, 204, 66, 4, "#777e6857");
     box(180, 202, 53, 6, "#646b5767");
     box(185, 204, 44, 3, "#50594845");
 
     // The board, aluminium tray, and chalk marks are laid out in two-dot steps.
-    box(18, 46, 230, 98, "#bbbaa6");
-    box(20, 44, 226, 96, "#626d5e");
-    box(23, 47, 220, 90, "#b7bba6");
-    box(26, 50, 214, 83, "#415d4e");
-    box(28, 52, 211, 6, "#385647");
-    box(28, 128, 211, 4, "#365444");
+    box(18, 46, 230, 98, "#c4c2b2");
+    box(20, 44, 226, 96, "#7b8275");
+    box(23, 47, 220, 90, "#bfc0ae");
+    box(26, 50, 214, 83, "#536d60");
+    box(28, 52, 211, 6, "#4d665a");
+    box(28, 128, 211, 4, "#4c6559");
     for (const [x, y, w] of [[38, 107, 26], [91, 93, 35], [91, 99, 25], [91, 105, 40], [125, 112, 17], [150, 58, 25], [190, 74, 21]]) {
-      box(x, y, w, 2, "#73907c");
+      box(x, y, w, 2, "#819c88");
     }
     pen.fillStyle = "#eef0cf";
     pen.font = '16px Galmuri11, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
@@ -121,37 +121,37 @@
     line("#e5dfa4", 2, [43, 112, 52, 109, 60, 109, 68, 100, 74, 99]);
     line("#d6dfba", 2, [145, 98, 150, 93, 158, 93, 153, 109, 148, 113, 143, 111]);
     line("#d6dfba", 2, [143, 104, 161, 101]);
-    box(21, 133, 225, 6, "#afb7a1");
-    box(21, 137, 225, 2, "#687564");
+    box(21, 133, 225, 6, "#b6b8a7");
+    box(21, 137, 225, 2, "#858c7f");
     box(90, 130, 12, 3, "#ece6bd");
     box(114, 130, 10, 3, "#dfb1a1");
 
     // A tiled city skyline seen through simple white metal frames.
     box(268, 40, 82, 104, "#b8bca9");
-    box(270, 38, 79, 102, "#647666");
+    box(270, 38, 79, 102, "#839488");
     box(273, 42, 73, 94, "#eef0dc");
-    box(276, 46, 67, 86, "#c3dde2");
-    box(276, 46, 67, 24, "#a4cbd6");
+    box(276, 46, 67, 86, "#cadde0");
+    box(276, 46, 67, 24, "#b1cdd4");
     box(285, 58, 13, 3, "#e2ece9");
     box(317, 54, 18, 3, "#e2ece9");
     shape("#f7e6ab", [312, 79, 319, 79, 319, 82, 326, 82, 326, 92, 322, 92, 322, 97, 311, 97, 311, 93, 307, 93, 307, 85, 312, 85]);
     for (const [x, y, w] of [[276, 111, 13], [288, 105, 12], [299, 112, 11], [311, 108, 11], [321, 117, 9], [330, 104, 13]]) {
-      box(x, y, w, 132 - y, "#8eaa9f");
+      box(x, y, w, 132 - y, "#9bafa6");
       box(x + 3, y + 4, 3, 3, "#cdd6bd");
     }
     box(306, 44, 5, 90, "#eff0dc");
     box(276, 91, 67, 5, "#eff0dc");
-    box(265, 136, 88, 5, "#8b9b86");
+    box(265, 136, 88, 5, "#a0ab9b");
     box(267, 136, 84, 2, "#d5dac5");
 
     // The lectern uses the same warm wood and dark outline as the desks.
     box(15, 201, 72, 6, "#8c907158");
-    box(20, 151, 62, 54, "#685b45");
-    box(24, 156, 54, 46, "#bb9061");
-    box(28, 160, 44, 36, "#d4a778");
-    for (const x of [33, 50, 65]) box(x, 164, 2, 27, "#c49867");
-    box(13, 145, 76, 12, "#75634a");
-    box(17, 147, 68, 6, "#e0b786");
+    box(20, 151, 62, 54, "#81735e");
+    box(24, 156, 54, 46, "#bd9a75");
+    box(28, 160, 44, 36, "#cfae86");
+    for (const x of [33, 50, 65]) box(x, 164, 2, 27, "#c5a482");
+    box(13, 145, 76, 12, "#877862");
+    box(17, 147, 68, 6, "#d8b691");
     box(31, 140, 25, 5, "#566451");
     box(34, 138, 23, 3, "#d9d0ae");
     line("#535d4e", 3, [66, 145, 66, 137, 73, 132, 81, 132]);
@@ -159,11 +159,13 @@
   }
 
   const spriteColors = {
-    X: "#24231f", H: "#383a3e", G: "#54565c",
-    S: "#ffdabd", P: "#f5a78f", C: "#fff6d8",
-    B: "#82aeca", D: "#5c809c", N: "#344559", L: "#506680",
-    T: "#d8a763", Q: "#7b9180", R: "#63796a",
-    O: "#f38b6f", M: "#c35f50", A: "#a5afb3", E: "#d8ddd8"
+    x: "#393934", h: "#4b3931", H: "#665044", a: "#8e6952",
+    g: "#6d6c65", G: "#929187", e: "#aaa89a",
+    s: "#e9c3a2", d: "#c59575", p: "#dba486", c: "#eee8d6",
+    b: "#8193a3", B: "#99a8b3", j: "#617587", v: "#4e6476",
+    n: "#425064", N: "#344050", f: "#55463f", F: "#6d5a4b",
+    q: "#858f80", Q: "#6a7568", z: "#526055",
+    o: "#c98b73", O: "#a66556", t: "#c5a17f"
   };
 
   function pixelArt(pattern) {
@@ -192,194 +194,141 @@
   }
 
   const professorFront = pixelArt(`
-      ......XXXXXXX
-      ....XXAEEAAAAAXX
-      ...XAAEAAAEEAAAAX
-      ..XAAAAGGAAAAAAAAAX
-      .XAAGGGGGAAAAAAAAAX
-      .XAGGGSSGSSAAAAAAGX
-      .XAGSSSSSSSSSGAAGGX
-      .XASSSSSSSSSSSSGGGX
-      .XSSSXXSSSSSXXSGGGX
-      XSSSXXXXSSSXXXXSSSX
-      XSSSXCXSXXSXCXSSSSX
-      .XSSXXXXSSSXXXXSSX
-      .XPSPSSSSSSSSSPSX
-      ..XSSSSSXXSSSSSX
-      ...XSSSSSSSSSSX
-      ....XXXSSSSXXX
-      .......XXXX
+      .........hhhhhhh
+      ........hhgggghhh
+      .......hhgGGGggghh
+      .......hgGGgggGGgh
+      ......hhgGggggGGghh
+      ......hhggdsdsggggh
+      ......hgssssssssggh
+      ......gdsxssssxssdg
+      .......dsxssssxssd
+      .......dsssssssssd
+      ........dpsssspd
+      ........ddssssdd
+      .......vBcccscBjv
+      ......vBBBBcBBBbjv
+      ......jbBBBcBBbbjv
+      ......jbBBbcBBbbjv
+      ......jjbBbcbBbbjv
+      ......jjbBbcbBbbjv
+      ......jjbbbcbBbbjv
+      ......dsbbbbbbjjds
+      ......dsjjjjjjjjds
+      ......dsnjjjjjjnds
+      .......dnnnnnnnnd
+      ........nnnnnnnn
+      ........nnnNNnnn
+      ........nnnNNnnn
+      ........nnn.Nnnn
+      ........nnN.NnnN
+      ........nnN.NnnN
+      ........nnN.NnnN
+      .......FFFx.NfFFx
+      .......ffff..ffff
   `);
 
   const professorBack = pixelArt(`
-      ......XXXXXXX
-      ....XXAEEAAAAAXX
-      ...XAAEAAAEEAAAAX
-      ..XAAAAGGAAAAAAAAAX
-      .XAAGGGGGAAAAAAAAAX
-      .XAGGGGGAAAAAAAAAAX
-      .XGGGGAAAAAAAAAAAGX
-      .XSGAAAAAAAAAAAGGGX
-      .XSGAAAAAAAAAAGGGGX
-      XSGGAAEGAAAAAGGGGGX
-      XSXGAAEGAAAAGGGGGGX
-      XSSGGAAGAAAAGGGGGX
-      .XPSGGGAAAGGGGGGX
-      ..XSSGGGGGGGGSGX
-      ...XSSSGGGGSSSX
-      ....XXXSSSSXXX
-      .......XXXX
+      .........hhhhhhh
+      ........hhgggghhh
+      .......hhgGGGggghh
+      .......hgGGgggGGgh
+      ......hhgGGggGGGghh
+      ......hhdgGGGGGgggh
+      ......hssgGGGGggggh
+      .....csxsgGGGggggh
+      ......dssdgGGggggh
+      .......dssdgggghh
+      .......ddssdgghh
+      .......jdssssdd
+      ..c...vjBBbbBBjv
+      .ccs.vvBBBBBBBbjv
+      ...dsjvBBBbbbBBbjv
+      ...dsjbbBBbbbBBbjv
+      ....jjbbBBBBBBbbjv
+      ....jjbbBBBBBBbbjv
+      .....vvbBBBBBbbbjv
+      ......vbbbbbbbbjds
+      .......jjjjjjjjjds
+      .......nnjjjjjjnnd
+      ........nnnnnnnn
+      ........nnnnnnnn
+      ........nnnNNnnn
+      ........nnnNNnnn
+      ........nnn.Nnnn
+      ........nnN.NnnN
+      ........nnN.NnnN
+      ........nnN.NnnN
+      .......FFFx.NfFFx
+      .......ffff..ffff
   `);
 
-  const professorCoat = pixelArt(`
-      .....XXXXXXXX
-      ....XBCCCCCCBX
-      ...XBBBCCCCBBBX
-      ..XBBBBBCCBBBBBX
-      .XBBBBBBDDBBBBBBX
-      .XBBBBBBDDBBBBBBX
-      .XBBBBBBDDBBDBBBX
-      .XDBBBBBDDBBDBBDX
-      .XDBBDDBDDDBDBBDX
-      ..XSDDDBDDDBDXSX
-      ..XSDDDDDDDDDXSX
-      ...XXDDDDDDXX
-      ....XXXXXXXX
-      ....XNNNNNNX
-      ....XNNNNNNX
-      ....XNLXNNLX
-      ....XNLXXNLX
-      ....XNLXXNLX
-      ....XNLXXNLX
-      ...XTTXXXTTTX
-      ...XXXXX.XXXXX
-  `);
-
-  const chalkSleeve = pixelArt(`
-      C
-      .CXX
-      ..XSSX
-      ..XSSX
-      ..XBBX
-      ..XBBXX
-      ...XBBBX
-      ...XDBBBX
-      ....XBBBX
-      .....XXXX
-  `);
-
-  const seatedHead = pixelArt(`
-      .......XXXX
-      ...XXXXHHHHXXX
-      ..XHHHGHHHHHHHXX
-      .XHHGGGHHHGHHHHHX
-      XHHGGHHHGGHHHHHHX
-      XHGHGHHHHHHHHHHHHX
-      XHHHHHHHHHHHHHHHHX
-      XHHHHHHHHHHHHSHHXX
-      XHHHHHHHHHHHSSSSSX
-      .XHHHHHHHHHSSSSXSX
-      .XHHHHHHHSHSSSSSSX
-      .XHHHHHHHSSSSSSSSSX
-      ..XHHHHHHSSSSSPSX
-      ..XHHHHHHSPSSSSSX
-      ...XHHHHSSSSSSSX
-      ....XXHHSSSSSSXX
-      ......XXXSSSXX
-      ........XXXX
-  `);
-
-  const seatedJacket = pixelArt(`
-      .......XXXX
-      .....XXSSSSXX
-      ....XBBCSSCCBX
-      ...XBBBBCCBBBBX
-      ..XBBBBBBBBBBBXX
-      .XBBBBBBBBBBBBBBX
-      .XBBBBBBBBBBBBDDX
-      XBBBBBBBBBBBBBDDX
-      XBBDBBBBBBBBBBDX
-      XBBDBBBBBBBBBBDX
-      XBDDBBBBBBBBBBDX
-      XBDDDDBBBBBBDDXX
-      .XDDDDDBBBDDDDX
-      .XDDDDDDDDDDDX
-      ..XXDDDDDDDXX
-      ....XXXXXXX
-  `);
-
-  const seatedSleeve = pixelArt(`
-      ...........XX
-      .........XXSSX
-      XX......XBBSSX
-      XBX...XXBBXXX
-      XBBX.XXBBBBX
-      .XBBXBBBBX
-      ..XBBBBBX
-      ...XXXXX
-  `);
-
-  const seatedLeg = pixelArt(`
-      XXXXXXXXX
-      XNNNNNLLX
-      .XXXNNLLLX
-      ...XNNNLLX
-      ....XNNLLX
-      ....XNNLX
-      ....XNTTX
-      ....XTTTTX
-      ....XXXXXX
-  `);
-
-  const chairBack = pixelArt(`
-      ...XXXXXXXXXXXXX
-      .XXQQQQQQQQQQQQQXX
-      XQQQQQQQQQQQQQQQQQX
-      XQQRRRRRRRRRRRRRQQX
-      XQQQQQQQQQQQQQQQQQX
-      XQQQQQQQQQQQQQQQQQX
-      .XQQQQQQQQQQQQQQQX
-      .XRRRRRRRRRRRRRRRX
-      ..XXXXXXXXXXXXXXX
-      ..XX..........XX
-      ..XX..........XX
+  const seatedStudent = pixelArt(`
+      ...........hhhhhhh
+      ..........hhHHHhhhh
+      .........hhHaaaaHhhh
+      ........hhHaaHHHHhhhh
+      ........hHHHHHHhHHhHh
+      .......hhHHHHHHHhhHhhh
+      .......hhHHHHHHHHhhss
+      .......hhHHHHHHhhhsssd
+      .......hhHHHHHHhshsssd
+      ........hhHHHHHhsssxssd
+      ........hhHHHHHhssssssd
+      .........hhHHHHhssssd
+      ..........hhhhhssssd
+      ...........hdssssdd
+      ...........ddsssdd
+      .........vvccddcBvv
+      ........vBBBcccBBBjv
+      .......vBBBBBBBBBBjv.........ds
+      ......vBBBBbbbbBBBjjv......dsds
+      ......vBBBbbbbbbBBjjjv...vbbjd
+      .....vjBBBbbbbbbbbbjjjv.vbbbj
+      .....vjjbbbBBBBbbbbbjjjjbbbbj
+      .....vjjbbbBBBBBbbbbbjjbbbjv
+      .....vjjbbbbbbbBBBBbbjjjjv
+      ....dvjjbbbbbbbbbbbbbjjv
+      ....zQQQQQQQQQQQQQQQznnnn
+      ...zqqqqqqqqqqqqqqqQznLnn
+      ...zqqqqqqqqqqqqqqqQznLnn
+      ...zqqqqqqqqqqqqqqqQznLnn
+      ...zqQQQQQQQQQQQQqqQz.Nnn
+      ....zqqqqqqqqqqqqqQz..Nnf
+      ....zzzzzzzzzzzzzzz...fff
+      .....Qz.......zQ......fff
+      .....zz.......zz
   `);
 
   const classmate = pixelArt(`
-      ...XXXXXX
-      ..XHHHHHHX
-      .XHHGHHHHHX
-      .XHHHHHHHHX
-      .XHHHHHHHHX
-      .XSHHHHHHSX
-      ..XSSSSSSX
-      .XXBBSSBBXX
-      XBBBBBBBBBBX
-      XBBBBBBBBBBX
-      XDDDDDDDDDDX
-      XXXXXXXXXXXX
+      ....hhhh
+      ..hhhHHhhh
+      .hhHaaHHhhh
+      .hHHHHHHhhh
+      .hHHHHHHhhh
+      .hsHHHHHHsh
+      ..dssssssd
+      .vBBdssdBBv
+      vBBBBbbBBBBv
+      vbbbbbbbbbbv
+      vjjjjjjjjjjv
+      .vvvvvvvvvv
   `);
 
   const glove = pixelArt(`
-      ..XXXX
-      .XOOOXX
-      XOOOOOOX
-      XOOOOMMX
-      XOOOOMX
-      .XMMMX
-      .XCCXX
-      ..XX
+      ..oOO
+      .oooOOO
+      ooooooOO
+      ooooooOO
+      .ooOOOo
+      .OOOOO
+      .cttt
+      ..tt
   `);
 
   function professor(look, recoil) {
-    const x = -recoil;
-    drawPixel(professorCoat, 170 + x, 122, 4);
-    if (look === "watch") {
-      drawPixel(professorFront, 174 + x, 77, 3);
-    } else {
-      drawPixel(chalkSleeve, 148 + x, 108, 4);
-      drawPixel(professorBack, 174 + x, 77, 3);
-    }
+    const poseSprite = look === "watch" ? professorFront : professorBack;
+    drawPixel(poseSprite, 154 - recoil, 78, 4);
   }
 
   function student(x, y) {
@@ -390,24 +339,24 @@
     const sideRow = desk - 46;
     student(-12, sideRow - 43);
     student(329, sideRow - 52);
-    shape("#716658", [0, sideRow, 37, sideRow, 56, sideRow + 14, 50, sideRow + 26, 0, sideRow + 26]);
-    shape("#d5ab7d", [0, sideRow + 3, 35, sideRow + 3, 49, sideRow + 14, 0, sideRow + 14]);
-    shape("#77715c", [328, sideRow - 6, 368, sideRow - 6, 368, sideRow + 19, 311, sideRow + 19, 311, sideRow + 7]);
-    shape("#d9b080", [329, sideRow - 3, 368, sideRow - 3, 368, sideRow + 6, 318, sideRow + 6]);
+    shape("#817768", [0, sideRow, 37, sideRow, 56, sideRow + 14, 50, sideRow + 26, 0, sideRow + 26]);
+    shape("#c6a885", [0, sideRow + 3, 35, sideRow + 3, 49, sideRow + 14, 0, sideRow + 14]);
+    shape("#828172", [328, sideRow - 6, 368, sideRow - 6, 368, sideRow + 19, 311, sideRow + 19, 311, sideRow + 7]);
+    shape("#ceb293", [329, sideRow - 3, 368, sideRow - 3, 368, sideRow + 6, 318, sideRow + 6]);
 
     // The dark lines under the desk and chair tie the foreground into the tile plane.
     pen.save();
     pen.translate(0, desk);
-    shape("#767b6051", [48, 94, 137, 94, 151, 102, 136, 108, 58, 108, 43, 103]);
-    shape("#767b6051", [228, 98, 262, 98, 269, 103, 260, 107, 229, 107]);
-    shape("#625b46", [73, 0, 256, 0, 288, 31, 288, 40, 246, 40, 246, 102, 236, 104, 236, 41, 79, 41, 79, 102, 69, 104, 69, 40, 31, 40, 31, 31]);
-    shape("#b5895e", [76, 3, 253, 3, 282, 31, 36, 31]);
-    shape("#e1bd8d", [81, 5, 250, 5, 274, 27, 46, 27]);
-    box(36, 31, 246, 6, "#a47e54");
-    box(36, 30, 246, 2, "#f1d2a0");
+    shape("#726d5a44", [48, 94, 137, 94, 151, 102, 136, 108, 58, 108, 43, 103]);
+    shape("#726d5a44", [228, 98, 262, 98, 269, 103, 260, 107, 229, 107]);
+    shape("#7f735f", [73, 0, 256, 0, 288, 31, 288, 40, 246, 40, 246, 102, 236, 104, 236, 41, 79, 41, 79, 102, 69, 104, 69, 40, 31, 40, 31, 31]);
+    shape("#b49675", [76, 3, 253, 3, 282, 31, 36, 31]);
+    shape("#d2b494", [81, 5, 250, 5, 274, 27, 46, 27]);
+    box(36, 31, 246, 6, "#ae8d6c");
+    box(36, 30, 246, 2, "#e3c7a8");
     box(72, 39, 4, 61, "#9b936f");
     box(239, 39, 4, 61, "#9b936f");
-    box(144, 22, 37, 4, "#bc9264a6");
+    box(154, 25, 29, 4, "#b2997955");
     line("#f2d3a5", 1, [142, 14, 255, 14, 266, 24]);
     shape("#978267", [203, 8, 233, 9, 248, 22, 210, 23, 194, 13]);
     shape("#f7e2ac", [202, 6, 229, 7, 242, 19, 211, 20, 198, 12]);
@@ -417,16 +366,12 @@
   }
 
   function player(extension) {
-    const originX = 166;
-    const originY = desk + 25;
+    const originX = 168;
+    const originY = desk + 29;
     const tipX = Math.round(originX + (217 - originX) * extension);
     const tipY = Math.round(originY + (183 - originY) * extension);
 
-    drawPixel(seatedLeg, 98, desk + 63, 4);
-    drawPixel(seatedJacket, 66, desk + 17, 4);
-    drawPixel(seatedHead, 89, desk - 26, 3);
-    drawPixel(seatedSleeve, 116, desk + 23, 4);
-    drawPixel(chairBack, 53, desk + 58, 4);
+    drawPixel(seatedStudent, 50, desk - 39, 4);
 
     if (extension > 0.05) {
       line("#51514f", 10, [originX, originY, tipX, tipY]);
@@ -453,20 +398,20 @@
 
   function fillPortrait() {
     pen = bg;
-    box(0, 0, width, height, "#f7f5ed");
+    box(0, 0, width, height, "#f1eee5");
     const ceiling = snap(Math.min(top - 4, height * 0.31));
     if (ceiling > 6) {
-      shape("#e9eae1", [0, 0, 368, 0, 368, ceiling - 5, 325, ceiling + 2, 45, ceiling + 2, 0, ceiling - 5]);
+      shape("#ebeae3", [0, 0, 368, 0, 368, ceiling - 5, 325, ceiling + 2, 45, ceiling + 2, 0, ceiling - 5]);
       for (const x of [42, 276]) {
         const y = Math.max(5, Math.round(ceiling * 0.54));
         shape("#c5c9be", [x - 5, y - 4, x + 52, y - 4, x + 58, y + 7, x - 10, y + 7]);
         box(x, y, 48, 3, "#eff0e8");
-        box(x + 4, y, 39, 2, "#fffdf0");
+        box(x + 4, y, 39, 2, "#f8f6e9");
       }
       box(0, ceiling - 5, width, 5, "#dadcd0");
       // Ceiling seams follow the angle of the room.
       for (const x of [13, 119, 248, 348]) {
-        line("#d2d7cb", 1, [x, 0, Math.round(x * .91 + 17), ceiling - 5]);
+        line("#dbdfd4", 1, [x, 0, Math.round(x * .91 + 17), ceiling - 5]);
       }
     }
 
@@ -478,8 +423,8 @@
       const clockY = snap(Math.max(ceiling + 22, (top + ceiling) / 2));
       pen.save();
       pen.translate(182, clockY);
-      shape("#727d6f", [-10, -17, 10, -17, 17, -10, 17, 10, 10, 17, -10, 17, -17, 10, -17, -10]);
-      shape("#fffdf0", [-9, -14, 9, -14, 14, -9, 14, 9, 9, 14, -9, 14, -14, 9, -14, -9]);
+      shape("#83887b", [-10, -17, 10, -17, 17, -10, 17, 10, 10, 17, -10, 17, -17, 10, -17, -10]);
+      shape("#f8f6e9", [-9, -14, 9, -14, 14, -9, 14, 9, 9, 14, -9, 14, -14, 9, -14, -9]);
       box(-1, -12, 2, 3, "#a8ae9c");
       box(9, -1, 3, 2, "#a8ae9c");
       box(-1, 9, 2, 3, "#a8ae9c");
