@@ -114,77 +114,238 @@
     box(178, 200, 54, 8, "#8e887969");
   }
 
-  function professor(look, recoil) {
-    const front = look === "watch";
-    const ink = "#2d3135";
+  const spriteColors = {
+    X: "#24231f", H: "#383a3e", G: "#54565c",
+    S: "#ffdabd", P: "#f5a78f", C: "#fff6d8",
+    B: "#82aeca", D: "#5c809c", N: "#344559", L: "#506680",
+    T: "#d8a763", Q: "#7b9180", R: "#63796a",
+    O: "#f38b6f", M: "#c35f50", A: "#a5afb3", E: "#d8ddd8"
+  };
+
+  function pixelArt(pattern) {
+    const rows = pattern.trim().split(/\s+/);
+    const tile = document.createElement("canvas");
+    tile.width = Math.max(...rows.map((row) => row.length));
+    tile.height = rows.length;
+    const pixels = tile.getContext("2d");
+    rows.forEach((row, y) => {
+      Array.from(row).forEach((key, x) => {
+        const color = spriteColors[key];
+        if (color) {
+          pixels.fillStyle = color;
+          pixels.fillRect(x, y, 1, 1);
+        }
+      });
+    });
+    return tile;
+  }
+
+  function drawPixel(tile, x, y, size) {
     pen.save();
-    if (recoil) pen.translate(-recoil, 0);
-    shape(ink, [183, 145, 223, 145, 227, 160, 224, 181, 226, 194, 234, 197, 234, 205, 211, 205, 209, 191, 205, 169, 200, 193, 202, 205, 177, 205, 177, 198, 184, 193, 181, 175]);
-    shape("#4a515b", [186, 150, 220, 150, 223, 163, 220, 184, 222, 195, 213, 195, 209, 167, 203, 163, 197, 193, 187, 193, 186, 175]);
-    box(215, 171, 5, 21, "#818998");
-    box(189, 172, 4, 20, "#606978");
-    shape("#624739", [184, 196, 197, 196, 198, 202, 180, 202, 180, 199]);
-    shape("#624739", [214, 196, 224, 196, 231, 199, 231, 202, 214, 202]);
-    shape(ink, [183, 110, 217, 108, 227, 118, 235, 134, 235, 144, 228, 151, 221, 147, 221, 158, 182, 158, 178, 149, 175, 150, 161, 147, 151, 136, 151, 122, 159, 119, 169, 128, 175, 115]);
-    shape("#5a7b93", [182, 115, 214, 111, 224, 120, 230, 135, 230, 143, 225, 145, 219, 137, 219, 153, 186, 153, 183, 140, 178, 145, 165, 143, 156, 134, 159, 125, 169, 134, 177, 124]);
-    shape("#7c9daf", [182, 117, 210, 115, 216, 122, 211, 135, 208, 147, 191, 148, 188, 133, 179, 132]);
-    box(192, 151, 22, 2, "#466277");
-    box(224, 141, 6, 6, "#efac83");
-    if (front) {
-      shape("#f1bf9e", [191, 115, 197, 113, 211, 114, 215, 119, 205, 131, 201, 135]);
-      shape("#a95b4d", [204, 120, 209, 123, 207, 142, 203, 146, 199, 141]);
-      box(154, 128, 8, 9, "#efac83");
-    } else {
-      box(150, 119, 9, 13, "#efac83");
-      line("#f3e7be", 2, [152, 121, 148, 116]);
-    }
-    // Head, silver hair and glasses.
-    shape(ink, [180, 78, 187, 70, 216, 70, 226, 78, 229, 100, 222, 108, 219, 117, 187, 117, 178, 107, 176, 94]);
-    shape("#b7bab4", [182, 80, 190, 74, 215, 74, 222, 81, 225, 98, 220, 106, 185, 109, 180, 101]);
-    shape("#e6e6da", [187, 81, 193, 76, 211, 76, 218, 79, 216, 84, 195, 84, 190, 91, 183, 94, 184, 86]);
-    if (front) {
-      shape("#efac83", [185, 92, 193, 88, 209, 87, 219, 91, 222, 100, 218, 109, 211, 114, 194, 114, 187, 109, 183, 101]);
-      box(191, 107, 23, 4, "#f3c4a1");
-      const eye = 0;
-      box(188 + eye, 94, 13, 9, "#493047");
-      box(204 + eye, 94, 13, 9, "#493047");
-      box(199 + eye, 96, 6, 2, "#493047");
-      box(190 + eye, 96, 9, 5, "#f6dfc7");
-      box(206 + eye, 96, 9, 5, "#f6dfc7");
-      box(194 + eye, 96, 3, 4, ink);
-      box(210 + eye, 96, 3, 4, ink);
-      box(198, 107, 8, 2, "#873f55");
-      if (front) {
-        line("#563148", 2, [188, 89, 199, 93]);
-        line("#563148", 2, [206, 93, 217, 89]);
-      }
-    } else {
-      box(185, 100, 15, 11, "#edac85");
-      box(180, 94, 8, 10, "#e8a27f");
-      box(180, 91, 5, 3, "#493047");
-      box(199, 87, 21, 14, "#a0a7a5");
-      box(198, 103, 18, 5, "#858d8b");
-      box(202, 110, 10, 5, "#e7a484");
-    }
+    pen.imageSmoothingEnabled = false;
+    pen.drawImage(tile, x, y, tile.width * size, tile.height * size);
     pen.restore();
   }
 
-  function student(x, y, hair, clothes) {
-    const dark = "#53594e";
-    pen.save();
-    pen.translate(x, y);
-    shape(dark, [2, 29, 6, 22, 12, 20, 10, 6, 16, 0, 33, 0, 41, 7, 40, 21, 48, 24, 53, 31, 53, 48, 2, 48]);
-    shape(clothes, [7, 31, 14, 25, 38, 24, 46, 28, 48, 44, 7, 44]);
-    box(18, 20, 17, 8, "#bf8578");
-    shape(hair, [13, 7, 18, 3, 32, 3, 38, 8, 37, 19, 31, 23, 19, 22, 14, 17]);
-    box(18, 6, 13, 3, "#ffffff20");
-    pen.restore();
+  const professorFront = pixelArt(`
+      ......XXXXXXX
+      ....XXAEEAAAAAXX
+      ...XAAEAAAEEAAAAX
+      ..XAAAAGGAAAAAAAAAX
+      .XAAGGGGGAAAAAAAAAX
+      .XAGGGSSGSSAAAAAAGX
+      .XAGSSSSSSSSSGAAGGX
+      .XASSSSSSSSSSSSGGGX
+      .XSSSXXSSSSSXXSGGGX
+      XSSSXXXXSSSXXXXSSSX
+      XSSSXCXSXXSXCXSSSSX
+      .XSSXXXXSSSXXXXSSX
+      .XPSPSSSSSSSSSPSX
+      ..XSSSSSXXSSSSSX
+      ...XSSSSSSSSSSX
+      ....XXXSSSSXXX
+      .......XXXX
+  `);
+
+  const professorBack = pixelArt(`
+      ......XXXXXXX
+      ....XXAEEAAAAAXX
+      ...XAAEAAAEEAAAAX
+      ..XAAAAGGAAAAAAAAAX
+      .XAAGGGGGAAAAAAAAAX
+      .XAGGGGGAAAAAAAAAAX
+      .XGGGGAAAAAAAAAAAGX
+      .XSGAAAAAAAAAAAGGGX
+      .XSGAAAAAAAAAAGGGGX
+      XSGGAAEGAAAAAGGGGGX
+      XSXGAAEGAAAAGGGGGGX
+      XSSGGAAGAAAAGGGGGX
+      .XPSGGGAAAGGGGGGX
+      ..XSSGGGGGGGGSGX
+      ...XSSSGGGGSSSX
+      ....XXXSSSSXXX
+      .......XXXX
+  `);
+
+  const professorCoat = pixelArt(`
+      .....XXXXXXXX
+      ....XBCCCCCCBX
+      ...XBBBCCCCBBBX
+      ..XBBBBBCCBBBBBX
+      .XBBBBBBDDBBBBBBX
+      .XBBBBBBDDBBBBBBX
+      .XBBBBBBDDBBDBBBX
+      .XDBBBBBDDBBDBBDX
+      .XDBBDDBDDDBDBBDX
+      ..XSDDDBDDDBDXSX
+      ..XSDDDDDDDDDXSX
+      ...XXDDDDDDXX
+      ....XXXXXXXX
+      ....XNNNNNNX
+      ....XNNNNNNX
+      ....XNLXNNLX
+      ....XNLXXNLX
+      ....XNLXXNLX
+      ....XNLXXNLX
+      ...XTTXXXTTTX
+      ...XXXXX.XXXXX
+  `);
+
+  const chalkSleeve = pixelArt(`
+      C
+      .CXX
+      ..XSSX
+      ..XSSX
+      ..XBBX
+      ..XBBXX
+      ...XBBBX
+      ...XDBBBX
+      ....XBBBX
+      .....XXXX
+  `);
+
+  const seatedHead = pixelArt(`
+      .......XXXX
+      ...XXXXHHHHXXX
+      ..XHHHGHHHHHHHXX
+      .XHHGGGHHHGHHHHHX
+      XHHGGHHHGGHHHHHHX
+      XHGHGHHHHHHHHHHHHX
+      XHHHHHHHHHHHHHHHHX
+      XHHHHHHHHHHHHSHHXX
+      XHHHHHHHHHHHSSSSSX
+      .XHHHHHHHHHSSSSXSX
+      .XHHHHHHHSHSSSSSSX
+      .XHHHHHHHSSSSSSSSSX
+      ..XHHHHHHSSSSSPSX
+      ..XHHHHHHSPSSSSSX
+      ...XHHHHSSSSSSSX
+      ....XXHHSSSSSSXX
+      ......XXXSSSXX
+      ........XXXX
+  `);
+
+  const seatedJacket = pixelArt(`
+      .......XXXX
+      .....XXSSSSXX
+      ....XBBCSSCCBX
+      ...XBBBBCCBBBBX
+      ..XBBBBBBBBBBBXX
+      .XBBBBBBBBBBBBBBX
+      .XBBBBBBBBBBBBDDX
+      XBBBBBBBBBBBBBDDX
+      XBBDBBBBBBBBBBDX
+      XBBDBBBBBBBBBBDX
+      XBDDBBBBBBBBBBDX
+      XBDDDDBBBBBBDDXX
+      .XDDDDDBBBDDDDX
+      .XDDDDDDDDDDDX
+      ..XXDDDDDDDXX
+      ....XXXXXXX
+  `);
+
+  const seatedSleeve = pixelArt(`
+      ...........XX
+      .........XXSSX
+      XX......XBBSSX
+      XBX...XXBBXXX
+      XBBX.XXBBBBX
+      .XBBXBBBBX
+      ..XBBBBBX
+      ...XXXXX
+  `);
+
+  const seatedLeg = pixelArt(`
+      XXXXXXXXX
+      XNNNNNLLX
+      .XXXNNLLLX
+      ...XNNNLLX
+      ....XNNLLX
+      ....XNNLX
+      ....XNTTX
+      ....XTTTTX
+      ....XXXXXX
+  `);
+
+  const chairBack = pixelArt(`
+      ...XXXXXXXXXXXXX
+      .XXQQQQQQQQQQQQQXX
+      XQQQQQQQQQQQQQQQQQX
+      XQQRRRRRRRRRRRRRQQX
+      XQQQQQQQQQQQQQQQQQX
+      XQQQQQQQQQQQQQQQQQX
+      .XQQQQQQQQQQQQQQQX
+      .XRRRRRRRRRRRRRRRX
+      ..XXXXXXXXXXXXXXX
+      ..XX..........XX
+      ..XX..........XX
+  `);
+
+  const classmate = pixelArt(`
+      ...XXXXXX
+      ..XHHHHHHX
+      .XHHGHHHHHX
+      .XHHHHHHHHX
+      .XHHHHHHHHX
+      .XSHHHHHHSX
+      ..XSSSSSSX
+      .XXBBSSBBXX
+      XBBBBBBBBBBX
+      XBBBBBBBBBBX
+      XDDDDDDDDDDX
+      XXXXXXXXXXXX
+  `);
+
+  const glove = pixelArt(`
+      ..XXXX
+      .XOOOXX
+      XOOOOOOX
+      XOOOOMMX
+      XOOOOMX
+      .XMMMX
+      .XCCXX
+      ..XX
+  `);
+
+  function professor(look, recoil) {
+    const x = -recoil;
+    drawPixel(professorCoat, 170 + x, 122, 4);
+    if (look === "watch") {
+      drawPixel(professorFront, 174 + x, 77, 3);
+    } else {
+      drawPixel(chalkSleeve, 148 + x, 108, 4);
+      drawPixel(professorBack, 174 + x, 77, 3);
+    }
+  }
+
+  function student(x, y) {
+    drawPixel(classmate, x, y, 4);
   }
 
   function foreground() {
     const sideRow = desk - 47;
-    student(-12, sideRow - 43, "#484343", "#838d9a");
-    student(329, sideRow - 52, "#565049", "#819388");
+    student(-12, sideRow - 43);
+    student(329, sideRow - 52);
     shape("#716658", [0, sideRow, 37, sideRow, 56, sideRow + 14, 50, sideRow + 26, 0, sideRow + 26]);
     shape("#d5ab7d", [0, sideRow + 3, 35, sideRow + 3, 49, sideRow + 14, 0, sideRow + 14]);
     shape("#77715c", [328, sideRow - 6, 368, sideRow - 6, 368, sideRow + 19, 311, sideRow + 19, 311, sideRow + 7]);
@@ -206,78 +367,28 @@
   }
 
   function player(extension) {
-    const ink = "#30383d";
-    const handLift = Math.round(extension * 4);
     const originX = 166;
-    const originY = desk + 26 - handLift;
-    const tipX = Math.round(originX + 51 * extension);
+    const originY = desk + 25;
+    const tipX = Math.round(originX + (217 - originX) * extension);
     const tipY = Math.round(originY + (183 - originY) * extension);
 
-    pen.save();
-    pen.translate(0, desk);
+    drawPixel(seatedLeg, 98, desk + 63, 4);
+    drawPixel(seatedJacket, 66, desk + 17, 4);
+    drawPixel(seatedHead, 89, desk - 26, 3);
+    drawPixel(seatedSleeve, 116, desk + 23, 4);
+    drawPixel(chairBack, 53, desk + 58, 4);
 
-    // Trousers and the part of the chair below the desk sit behind the jacket.
-    shape(ink, [135, 76, 145, 76, 143, 88, 145, 96, 153, 98, 154, 102, 149, 104, 135, 103, 132, 100, 136, 95, 133, 86]);
-    shape("#555b65", [136, 79, 142, 79, 140, 88, 142, 96, 137, 98, 138, 94, 135, 85]);
-    shape("#62655c", [136, 98, 143, 98, 150, 100, 150, 102, 137, 101]);
-    shape(ink, [76, 63, 111, 58, 125, 62, 140, 65, 148, 73, 146, 91, 137, 94, 132, 83, 110, 84, 87, 92, 74, 86]);
-    shape("#555b65", [79, 67, 111, 62, 128, 66, 143, 73, 142, 84, 135, 82, 132, 77, 108, 78, 87, 87, 78, 84]);
-    box(67, 86, 4, 20, "#62675f");
-    box(112, 86, 4, 18, "#62675f");
-
-    // The student's back leans toward the desk, with a collar around the neck.
-    shape(ink, [70, 68, 70, 50, 76, 38, 85, 31, 100, 23, 123, 21, 133, 26, 139, 36, 136, 56, 126, 68, 112, 77, 87, 79, 76, 75]);
-    shape("#5b7f98", [74, 66, 74, 51, 80, 40, 87, 34, 102, 27, 123, 25, 131, 29, 135, 37, 132, 54, 123, 65, 111, 73, 89, 75, 78, 71]);
-    shape("#82a4ba", [77, 49, 83, 39, 90, 35, 104, 29, 119, 27, 129, 32, 120, 35, 106, 34, 94, 40, 84, 43]);
-    line("#4a697f", 2, [86, 51, 84, 59, 88, 67, 104, 69, 116, 65]);
-
-    shape(ink, [101, 21, 101, 11, 107, 7, 126, 10, 128, 24, 123, 29, 111, 33, 102, 29]);
-    shape("#c58e71", [104, 21, 104, 13, 109, 10, 124, 13, 125, 23, 120, 27, 111, 29, 105, 27]);
-    line("#3e6075", 2, [100, 26, 110, 32, 119, 30, 127, 25]);
-
-    // Rear three-quarter view: the eye and nose sit above the cheek, with the ear behind.
-    shape(ink, [96, 13, 93, 4, 94, -5, 100, -15, 112, -21, 126, -20, 137, -13, 141, -4, 140, 3, 144, 9, 140, 13, 139, 20, 134, 25, 125, 28, 112, 25, 101, 23]);
-    shape("#e5a985", [100, 12, 98, 3, 100, -6, 108, -13, 123, -16, 134, -10, 138, -3, 137, 4, 141, 9, 137, 12, 136, 19, 132, 23, 124, 25, 111, 22, 103, 20]);
-    shape("#373843", [95, 7, 95, -5, 101, -15, 110, -18, 114, -23, 119, -20, 128, -22, 137, -15, 142, -8, 142, -1, 136, -2, 131, 1, 130, 8, 125, 8, 121, 14, 113, 20, 107, 21, 101, 18, 98, 12]);
-    shape("#515563", [98, -4, 104, -12, 112, -15, 118, -14, 127, -17, 135, -13, 137, -10, 129, -12, 124, -9, 116, -10, 107, -6, 101, -2]);
-    box(125, 9, 5, 7, "#f2b18b");
-    box(126, 13, 2, 2, "#b77761");
-    box(134, 6, 3, 2, "#493b3d");
-    box(134, 17, 3, 1, "#9e6756");
-
-    // Bent sleeve and wrist follow the desk edge as the toy extends.
-    line(ink, 15, [123, 35, 137, 45 - handLift, 160, 28 - handLift]);
-    line("#789cb5", 10, [123, 35, 137, 45 - handLift, 158, 28 - handLift]);
-    line("#a2bdca", 2, [128, 35, 137, 41 - handLift, 153, 30 - handLift]);
-    line("#47667c", 3, [153, 25 - handLift, 157, 31 - handLift]);
-    shape("#e4a580", [156, 23 - handLift, 162, 20 - handLift, 167, 22 - handLift, 166, 28 - handLift, 160, 31 - handLift, 157, 28 - handLift]);
-
-    // The chair back overlaps the hips and lower back, leaving the shoulder line visible.
-    shape(ink, [59, 69, 65, 62, 74, 59, 105, 59, 117, 63, 121, 70, 120, 92, 115, 98, 68, 99, 61, 95]);
-    shape("#6a7770", [63, 70, 68, 65, 76, 63, 104, 63, 115, 67, 118, 71, 116, 90, 112, 94, 70, 95, 65, 92]);
-    line("#8e9b90", 2, [68, 72, 76, 67, 105, 67, 113, 71]);
-    line("#4b5b54", 2, [75, 84, 84, 86, 102, 86, 111, 84]);
-    pen.restore();
-
-    // A spring glove on the student's hand, with its coil visible only as it extends.
     if (extension > 0.05) {
-      line("#51514f", 11, [originX, originY, tipX, tipY]);
-      line("#929488", 7, [originX, originY, tipX, tipY]);
+      line("#51514f", 10, [originX, originY, tipX, tipY]);
       const coil = [];
       for (let i = 0; i <= 12; i++) {
         const fraction = i / 12;
         coil.push(originX + (tipX - originX) * fraction + (i % 2 ? -4 : 4),
           originY + (tipY - originY) * fraction);
       }
-      line("#e4e7d7", 2, coil);
+      line("#e4e7d7", 3, coil);
     }
-    pen.save();
-    pen.translate(tipX, tipY);
-    shape(ink, [-11, 2, -14, -6, -9, -14, 4, -16, 12, -11, 15, -2, 10, 8, 5, 11, -9, 10]);
-    shape("#d98169", [-8, 1, -10, -5, -7, -11, 4, -13, 9, -9, 11, -2, 7, 5, -4, 7]);
-    shape("#f0b092", [-7, -5, -4, -9, 4, -10, 7, -7, 2, -5]);
-    box(-8, 6, 13, 4, "#e4ad79");
-    pen.restore();
+    drawPixel(glove, tipX - 12, tipY - 12, 3);
   }
 
   function spark(size) {
