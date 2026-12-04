@@ -293,11 +293,18 @@
       }
     }
 
-    if (top - ceiling >= 35) {
-      const clockY = Math.round((top + ceiling) / 2);
-      shape("#8c9282", [175, clockY - 11, 189, clockY - 11, 194, clockY - 6, 194, clockY + 6, 189, clockY + 11, 175, clockY + 11, 170, clockY + 6, 170, clockY - 6]);
-      shape("#fffdf0", [176, clockY - 9, 188, clockY - 9, 192, clockY - 5, 192, clockY + 5, 188, clockY + 9, 176, clockY + 9, 172, clockY + 5, 172, clockY - 5]);
-      line("#525e55", 2, [182, clockY - 5, 182, clockY, 187, clockY + 2]);
+    if (top >= 20) {
+      const clockY = Math.max(ceiling + 22, Math.round((top + ceiling) / 2));
+      pen.save();
+      pen.translate(182, clockY);
+      shape("#727d6f", [-10, -17, 10, -17, 17, -10, 17, 10, 10, 17, -10, 17, -17, 10, -17, -10]);
+      shape("#fffdf0", [-9, -14, 9, -14, 14, -9, 14, 9, 9, 14, -9, 14, -14, 9, -14, -9]);
+      box(-1, -12, 2, 3, "#a8ae9c");
+      box(9, -1, 3, 2, "#a8ae9c");
+      box(-1, 9, 2, 3, "#a8ae9c");
+      box(-12, -1, 3, 2, "#a8ae9c");
+      line("#525e55", 2, [0, -8, 0, 0, 7, 4]);
+      pen.restore();
     }
     pen.save();
     pen.translate(0, top);
