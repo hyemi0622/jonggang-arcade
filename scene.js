@@ -73,25 +73,25 @@
   function classroom() {
     const floorTop = 170;
     const floorBottom = height - top;
-    box(0, 0, width, floorTop, "#f2efe5");
-    box(0, 146, width, 18, "#e9e5d8");
+    box(0, 0, width, floorTop, "#f1ead9");
+    box(0, 146, width, 18, "#e7decb");
     box(0, 162, width, 4, "#c2c1b2");
     box(0, 166, width, 4, "#a2a396");
-    box(0, floorTop, width, floorBottom - floorTop, "#d8d0c2");
+    box(0, floorTop, width, floorBottom - floorTop, "#cfc4ae");
 
     let spacing = 8;
     for (let y = floorTop + spacing; y < floorBottom; y += spacing) {
-      box(0, y, width, 2, "#cfc6b7");
+      box(0, y, width, 2, "#c0b49d");
       spacing = Math.round(spacing * 1.33);
     }
     for (const x of [25, 80, 134, 189, 244, 300, 355]) {
       const slope = (x - 184) / 117;
-      line("#cdc5b7", 2, [x, floorTop, x + (floorBottom - floorTop) * slope, floorBottom]);
+      line("#c0b49d", 2, [x, floorTop, x + (floorBottom - floorTop) * slope, floorBottom]);
     }
     for (let y = 193; y < floorBottom - 8; y += 26) {
       for (let x = ((y * 7) % 37) + 10; x < width - 10; x += 66) {
-        box(x, y, 4, 2, "#d2c9b9");
-        box(x + 5, y + 2, 2, 2, "#dfd7c8");
+        box(x, y, 4, 2, "#c8bda6");
+        box(x + 5, y + 2, 2, 2, "#d9cbb4");
       }
     }
 
@@ -104,19 +104,19 @@
 
     // The board, aluminium tray, and chalk marks are laid out in two-dot steps.
     box(18, 46, 230, 98, "#c4c2b2");
-    box(20, 44, 226, 96, "#7b8275");
-    box(23, 47, 220, 90, "#bfc0ae");
-    box(26, 50, 214, 83, "#536d60");
-    box(28, 52, 211, 6, "#4d665a");
-    box(28, 128, 211, 4, "#4c6559");
+    box(20, 44, 226, 96, "#687765");
+    box(23, 47, 220, 90, "#b6bca3");
+    box(26, 50, 214, 83, "#3f5e50");
+    box(28, 52, 211, 6, "#365547");
+    box(28, 128, 211, 4, "#335144");
     for (const [x, y, w] of [[38, 107, 26], [91, 93, 35], [91, 99, 25], [91, 105, 40], [125, 112, 17], [150, 58, 25], [190, 74, 21]]) {
-      box(x, y, w, 2, "#819c88");
+      box(x, y, w, 2, "#70927e");
     }
-    pen.fillStyle = "#eef0cf";
-    pen.font = '16px Galmuri11, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-    pen.fillText("기말 강의", 38, 77);
-    line("#d6dfba", 2, [39, 85, 57, 83, 81, 84, 102, 82]);
-    line("#dce8c4", 2, [113, 73, 118, 66, 124, 81, 130, 68, 137, 77, 143, 74]);
+    pen.fillStyle = "#f4f0cf";
+    pen.font = '24px Galmuri11, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    pen.fillText("기말 강의", 38, 78);
+    line("#d6dfba", 2, [38, 85, 70, 84, 103, 85, 137, 83]);
+    line("#dce8c4", 2, [154, 73, 159, 66, 165, 80, 171, 67, 177, 77, 184, 74]);
     line("#abc2a9", 2, [39, 119, 39, 93, 76, 93]);
     line("#e5dfa4", 2, [43, 112, 52, 109, 60, 109, 68, 100, 74, 99]);
     line("#d6dfba", 2, [145, 98, 150, 93, 158, 93, 153, 109, 148, 113, 143, 111]);
@@ -130,13 +130,13 @@
     box(268, 40, 82, 104, "#b8bca9");
     box(270, 38, 79, 102, "#839488");
     box(273, 42, 73, 94, "#eef0dc");
-    box(276, 46, 67, 86, "#cadde0");
-    box(276, 46, 67, 24, "#b1cdd4");
+    box(276, 46, 67, 86, "#b7d6dd");
+    box(276, 46, 67, 24, "#9dbfcf");
     box(285, 58, 13, 3, "#e2ece9");
     box(317, 54, 18, 3, "#e2ece9");
     shape("#f7e6ab", [312, 79, 319, 79, 319, 82, 326, 82, 326, 92, 322, 92, 322, 97, 311, 97, 311, 93, 307, 93, 307, 85, 312, 85]);
     for (const [x, y, w] of [[276, 111, 13], [288, 105, 12], [299, 112, 11], [311, 108, 11], [321, 117, 9], [330, 104, 13]]) {
-      box(x, y, w, 132 - y, "#9bafa6");
+      box(x, y, w, 132 - y, "#849f92");
       box(x + 3, y + 4, 3, 3, "#cdd6bd");
     }
     box(306, 44, 5, 90, "#eff0dc");
@@ -147,11 +147,11 @@
     // The lectern uses the same warm wood and dark outline as the desks.
     box(15, 201, 72, 6, "#8c907158");
     box(20, 151, 62, 54, "#81735e");
-    box(24, 156, 54, 46, "#bd9a75");
-    box(28, 160, 44, 36, "#cfae86");
+    box(24, 156, 54, 46, "#b99264");
+    box(28, 160, 44, 36, "#c89e6e");
     for (const x of [33, 50, 65]) box(x, 164, 2, 27, "#c5a482");
     box(13, 145, 76, 12, "#877862");
-    box(17, 147, 68, 6, "#d8b691");
+    box(17, 147, 68, 6, "#dfb482");
     box(31, 140, 25, 5, "#566451");
     box(34, 138, 23, 3, "#d9d0ae");
     line("#535d4e", 3, [66, 145, 66, 137, 73, 132, 81, 132]);
@@ -162,8 +162,8 @@
     x: "#393934", h: "#4b3931", H: "#665044", a: "#8e6952",
     g: "#6d6c65", G: "#929187", e: "#aaa89a",
     s: "#e9c3a2", d: "#c59575", p: "#dba486", c: "#eee8d6",
-    b: "#8193a3", B: "#99a8b3", j: "#617587", v: "#4e6476",
-    n: "#425064", N: "#344050", f: "#55463f", F: "#6d5a4b",
+    b: "#7296ac", B: "#91afbe", j: "#557890", v: "#48657e",
+    n: "#3e516c", N: "#344050", f: "#55463f", F: "#6d5a4b",
     q: "#858f80", Q: "#6a7568", z: "#526055",
     o: "#c98b73", O: "#a66556", t: "#c5a17f"
   };
@@ -340,9 +340,9 @@
     student(-12, sideRow - 43);
     student(329, sideRow - 52);
     shape("#817768", [0, sideRow, 37, sideRow, 56, sideRow + 14, 50, sideRow + 26, 0, sideRow + 26]);
-    shape("#c6a885", [0, sideRow + 3, 35, sideRow + 3, 49, sideRow + 14, 0, sideRow + 14]);
+    shape("#c89f76", [0, sideRow + 3, 35, sideRow + 3, 49, sideRow + 14, 0, sideRow + 14]);
     shape("#828172", [328, sideRow - 6, 368, sideRow - 6, 368, sideRow + 19, 311, sideRow + 19, 311, sideRow + 7]);
-    shape("#ceb293", [329, sideRow - 3, 368, sideRow - 3, 368, sideRow + 6, 318, sideRow + 6]);
+    shape("#cfa47c", [329, sideRow - 3, 368, sideRow - 3, 368, sideRow + 6, 318, sideRow + 6]);
 
     // The dark lines under the desk and chair tie the foreground into the tile plane.
     pen.save();
@@ -351,9 +351,9 @@
     shape("#726d5a44", [228, 98, 262, 98, 269, 103, 260, 107, 229, 107]);
     shape("#7f735f", [73, 0, 256, 0, 288, 31, 288, 40, 246, 40, 246, 102, 236, 104, 236, 41, 79, 41, 79, 102, 69, 104, 69, 40, 31, 40, 31, 31]);
     shape("#b49675", [76, 3, 253, 3, 282, 31, 36, 31]);
-    shape("#d2b494", [81, 5, 250, 5, 274, 27, 46, 27]);
+    shape("#ca9f70", [81, 5, 250, 5, 274, 27, 46, 27]);
     box(36, 31, 246, 6, "#ae8d6c");
-    box(36, 30, 246, 2, "#e3c7a8");
+    box(36, 30, 246, 2, "#e7bf91");
     box(72, 39, 4, 61, "#9b936f");
     box(239, 39, 4, 61, "#9b936f");
     box(154, 25, 29, 4, "#b2997955");
@@ -398,10 +398,10 @@
 
   function fillPortrait() {
     pen = bg;
-    box(0, 0, width, height, "#f1eee5");
+    box(0, 0, width, height, "#f2ecde");
     const ceiling = snap(Math.min(top - 4, height * 0.31));
     if (ceiling > 6) {
-      shape("#ebeae3", [0, 0, 368, 0, 368, ceiling - 5, 325, ceiling + 2, 45, ceiling + 2, 0, ceiling - 5]);
+      shape("#e6e6dc", [0, 0, 368, 0, 368, ceiling - 5, 325, ceiling + 2, 45, ceiling + 2, 0, ceiling - 5]);
       for (const x of [42, 276]) {
         const y = Math.max(5, Math.round(ceiling * 0.54));
         shape("#c5c9be", [x - 5, y - 4, x + 52, y - 4, x + 58, y + 7, x - 10, y + 7]);
@@ -411,7 +411,7 @@
       box(0, ceiling - 5, width, 5, "#dadcd0");
       // Ceiling seams follow the angle of the room.
       for (const x of [13, 119, 248, 348]) {
-        line("#dbdfd4", 1, [x, 0, Math.round(x * .91 + 17), ceiling - 5]);
+        line("#d3d8ca", 1, [x, 0, Math.round(x * .91 + 17), ceiling - 5]);
       }
     }
 
@@ -510,7 +510,7 @@
   };
   sizeScreen();
   if (document.fonts) {
-    document.fonts.load("16px Galmuri11", "기말 강의콕!").then(() => {
+    document.fonts.load("24px Galmuri11", "기말 강의콕!").then(() => {
       fillPortrait();
       render();
     }).catch(() => {});
