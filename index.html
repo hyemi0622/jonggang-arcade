@@ -9,9 +9,9 @@
   <meta property="og:title" content="아이고, 종강이야!">
   <meta property="og:description" content="칠판을 볼 때만 콕! 10번 성공하면 종강, 들키면 C-.">
   <title>아이고, 종강이야!</title>
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script src="./scene.js?v=3" defer></script>
-  <script src="./game.js?v=3" defer></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script src="./scene.js?v=4" defer></script>
+  <script src="./game.js?v=4" defer></script>
 </head>
 <body>
   <main class="cabinet" aria-label="아이고, 종강이야! 게임">
@@ -23,14 +23,14 @@
           <div id="pips" class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="time"><strong id="time">30<small>초</small></strong></div>
-        <button type="button" class="sound" id="sound" aria-label="게임 소리" aria-pressed="true"><span aria-hidden="true" id="sound-icon">◖))</span></button>
+        <button type="button" class="sound" id="sound" aria-label="게임 소리" aria-pressed="true"><span aria-hidden="true" class="speaker"></span></button>
       </section>
       <div id="combo" class="combo" aria-hidden="true" hidden></div>
       <button type="button" class="target" id="target" aria-label="교수님 정강이에 장난감 주먹 발사" disabled><i></i></button>
       <div class="controls" id="controls">
-        <p id="hint">탭하면 한 발, 꾹 누르면 연사. 눈 마주치기 전에 손 떼기!</p>
+        <p id="hint">칠판 볼 때만!<br>꾹 누르면 연사</p>
         <button type="button" id="action" class="action">
-          <span class="action-icon" aria-hidden="true" id="action-icon">▶</span><span id="action-text">수업 시작</span>
+          <span id="action-text">수업 시작</span>
         </button>
         <p class="best">최고 명중 <strong id="best-hits">0</strong>/10 <span aria-hidden="true">·</span> 최고 콤보 <strong id="best-combo">0</strong></p>
       </div>

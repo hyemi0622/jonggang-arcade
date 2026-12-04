@@ -7,6 +7,7 @@
   const stage = document.getElementById("stage");
   const roomHeight = 263;
   let top = 0;
+  let desk = 270;
   const backdrop = document.createElement("canvas");
   backdrop.width = width;
   const bg = backdrop.getContext("2d");
@@ -169,48 +170,79 @@
   }
 
   function foreground() {
-    student(-8, 190, "#4e3a56", "#6c6187");
-    student(68, 202, "#514054", "#88667c");
-    student(334, 185, "#583e58", "#706085");
-    shape("#2e243e", [0, 226, 111, 226, 128, 248, 124, 263, 0, 263]);
-    shape("#865f72", [0, 229, 108, 229, 122, 248, 0, 248]);
-    box(0, 249, 122, 5, "#5d405b");
-    shape("#31243e", [305, 219, 368, 219, 368, 263, 276, 263, 276, 247]);
-    shape("#8c6477", [309, 223, 368, 223, 368, 247, 282, 247]);
-    box(282, 248, 86, 7, "#513853");
-    shape("#cfb4ac", [45, 231, 74, 231, 83, 242, 53, 242]);
-    line("#8d7290", 1, [53, 234, 72, 234, 74, 237, 56, 237]);
+    const sideRow = desk - 47;
+    student(-12, sideRow - 43, "#4a3549", "#8281a2");
+    student(329, sideRow - 52, "#583e50", "#76698c");
+    shape("#362740", [0, sideRow, 37, sideRow, 56, sideRow + 14, 50, sideRow + 26, 0, sideRow + 26]);
+    shape("#a07566", [0, sideRow + 3, 35, sideRow + 3, 49, sideRow + 14, 0, sideRow + 14]);
+    shape("#372c41", [328, sideRow - 6, 368, sideRow - 6, 368, sideRow + 19, 311, sideRow + 19, 311, sideRow + 7]);
+    shape("#aa7a6e", [329, sideRow - 3, 368, sideRow - 3, 368, sideRow + 6, 318, sideRow + 6]);
+
+    // The player's desk sits behind an open aisle.
+    pen.save();
+    pen.translate(0, desk);
+    shape("#30233a", [73, 0, 256, 0, 288, 31, 288, 40, 246, 40, 246, 102, 236, 104, 236, 41, 79, 41, 79, 102, 69, 104, 69, 40, 31, 40, 31, 31]);
+    shape("#b88363", [76, 3, 253, 3, 282, 31, 36, 31]);
+    shape("#cb966e", [81, 5, 250, 5, 274, 27, 46, 27]);
+    box(36, 31, 246, 7, "#79505a");
+    line("#dfab7f", 1, [142, 14, 255, 14, 266, 24]);
+    shape("#6c4b54", [203, 8, 233, 9, 248, 22, 210, 23, 194, 13]);
+    shape("#f7e2ac", [202, 6, 229, 7, 242, 19, 211, 20, 198, 12]);
+    line("#ab897e", 1, [206, 10, 227, 11, 233, 16, 211, 16]);
+    line("#4c7682", 2, [251, 11, 265, 20]);
+    pen.restore();
   }
 
-  function launcher(extension) {
-    const originX = 310;
-    const originY = 227;
-    const tipX = Math.round(309 - 91 * extension);
-    const tipY = Math.round(222 - 39 * extension);
-    if (extension > 0) {
-      line("#29243c", 14, [originX, originY, tipX, tipY]);
-      line("#706a93", 9, [originX, originY, tipX, tipY]);
+  function player(extension) {
+    const ink = "#262036";
+    const originX = 151;
+    const originY = desk + 29;
+    const tipX = Math.round(originX + 66 * extension);
+    const tipY = Math.round(originY + (183 - originY) * extension);
+
+    pen.save();
+    pen.translate(0, desk);
+    // Chair, striped sweater and a student seen from the back.
+    shape(ink, [63, 65, 77, 56, 127, 57, 143, 65, 146, 110, 141, 128, 62, 128]);
+    shape("#5c496b", [67, 68, 78, 61, 128, 62, 139, 69, 140, 114, 65, 115]);
+    shape(ink, [55, 71, 54, 55, 58, 39, 69, 29, 89, 26, 113, 26, 127, 33, 133, 47, 130, 79, 63, 83]);
+    shape("#467b74", [59, 70, 58, 55, 63, 43, 72, 35, 91, 30, 111, 30, 124, 36, 130, 52, 124, 76, 65, 79]);
+    shape("#79a89a", [62, 51, 66, 44, 78, 38, 93, 43, 112, 39, 120, 42, 126, 53, 111, 52, 93, 57, 74, 52]);
+    shape("#bcd1a6", [64, 54, 78, 58, 93, 62, 111, 57, 126, 54, 126, 58, 112, 61, 93, 67, 78, 63, 63, 59]);
+    box(65, 77, 60, 4, "#345664");
+    shape(ink, [76, 25, 74, 8, 77, -5, 86, -13, 107, -16, 122, -10, 129, 1, 128, 22, 122, 34, 102, 42, 84, 37]);
+    shape("#d59175", [81, 22, 80, 1, 90, -7, 108, -11, 121, -5, 125, 7, 124, 22, 119, 31, 102, 38, 87, 34]);
+    shape("#382743", [77, 11, 78, -2, 84, -12, 103, -16, 119, -13, 128, -6, 132, 5, 130, 13, 123, 17, 119, 24, 107, 28, 91, 26, 81, 21]);
+    shape("#67465d", [82, -1, 89, -9, 109, -12, 122, -8, 126, -2, 116, -4, 112, 0, 97, 0, 93, 4, 83, 7]);
+    box(123, 15, 5, 8, "#efa57f");
+    box(121, 22, 4, 4, "#d28273");
+
+    const elbowY = extension > 0 ? 31 : 41;
+    line(ink, 13, [114, 47, 132, elbowY, 149, 32]);
+    line("#76aa96", 8, [114, 47, 132, elbowY, 147, 32]);
+    line("#42364f", 8, [65, 49, 53, 59, 49, 46]);
+    box(45, 43, 10, 8, "#d9987c");
+    pen.restore();
+
+    // A spring glove on the student's hand, with its coil visible only as it extends.
+    if (extension > 0.05) {
+      line("#2b213c", 11, [originX, originY, tipX, tipY]);
+      line("#796394", 7, [originX, originY, tipX, tipY]);
       const coil = [];
-      for (let i = 0; i <= 10; i++) {
-        const fraction = i / 10;
-        coil.push(originX + (tipX - originX) * fraction, originY + (tipY - originY) * fraction + (i % 2 ? -5 : 4));
+      for (let i = 0; i <= 12; i++) {
+        const fraction = i / 12;
+        coil.push(originX + (tipX - originX) * fraction + (i % 2 ? -4 : 4),
+          originY + (tipY - originY) * fraction);
       }
-      line("#d9c7e6", 2, coil);
+      line("#e7c8dd", 2, coil);
     }
     pen.save();
     pen.translate(tipX, tipY);
-    shape("#202038", [-19, -6, -14, -13, 1, -15, 10, -10, 12, -1, 9, 8, -1, 13, -13, 9, -18, 4]);
-    shape("#52a9c5", [-16, -5, -12, -10, 1, -12, 7, -8, 8, 1, 5, 7, -2, 9, -12, 6, -15, 2]);
-    shape("#8ee8e3", [-13, -6, -9, -9, 0, -9, 0, -4, -9, -3, -12, 0]);
-    box(-7, 3, 12, 4, "#3a77a6");
-    box(5, -5, 5, 11, "#e2c078");
+    shape(ink, [-11, 2, -14, -6, -9, -14, 4, -16, 12, -11, 15, -2, 10, 8, 5, 11, -9, 10]);
+    shape("#61b6c0", [-8, 1, -10, -5, -7, -11, 4, -13, 9, -9, 11, -2, 7, 5, -4, 7]);
+    shape("#ace9d7", [-7, -5, -4, -9, 4, -10, 7, -7, 2, -5]);
+    box(-8, 6, 13, 4, "#e4ad79");
     pen.restore();
-    shape("#231a32", [313, 216, 345, 222, 359, 237, 355, 253, 341, 263, 327, 263, 325, 249, 308, 238, 307, 225]);
-    shape("#a471b4", [313, 220, 344, 226, 354, 238, 350, 250, 338, 258, 332, 258, 330, 246, 312, 235]);
-    shape("#d2a1d3", [316, 223, 340, 228, 344, 233, 335, 238, 315, 232]);
-    box(335, 241, 13, 5, "#744985");
-    box(317, 225, 8, 3, "#ffdd80");
-    box(331, 228, 4, 3, "#5df1cb");
   }
 
   function spark(size) {
@@ -236,6 +268,10 @@
         box(x + 4, y, 39, 2, "#eed0b9");
       }
       box(0, top - 5, width, 5, "#68527a");
+      // Tinted overhead light breaks up the portrait ceiling.
+      for (const x of [13, 119, 248, 348]) {
+        line("#4c3c60", 1, [x, 0, Math.round(x * .91 + 17), top - 5]);
+      }
     }
 
     pen.save();
@@ -249,10 +285,7 @@
         line("#60455e", 1, [x, 262, 203 + (x - 203) * 1.25, roomHeight + depth]);
       }
       for (let y = 279; y < roomHeight + depth; y += 25) box(0, y, width, 1, "#583e59");
-      shape("#2e243e", [0, 259, 125, 259, 127, 278, 107, 296, 0, 296]);
-      shape("#513a56", [0, 263, 119, 263, 118, 275, 106, 284, 0, 284]);
-      shape("#30233c", [276, 258, 368, 258, 368, 298, 298, 298, 285, 285]);
-      shape("#5e4059", [281, 262, 368, 262, 368, 286, 301, 286, 290, 277]);
+
     }
     pen.restore();
     pen = ctx;
@@ -267,7 +300,7 @@
     const extension = age < 187 ? Math.max(0, Math.min(1, age / 79, (187 - age) / 97)) : 0;
     professor(look, impact && age >= 88 && age < 158 ? 3 : 0);
     foreground();
-    launcher(extension);
+    player(extension);
     if (impact && age >= 88 && age < 175) {
       spark(age < 124 ? 1 : 0.67);
       pen.font = '900 17px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
@@ -292,7 +325,8 @@
     canvas.height = height;
     backdrop.height = height;
     backdrop.dataset.ready = "yes";
-    top = Math.min(190, Math.round((height - roomHeight) * 0.42));
+    top = Math.min(182, Math.round((height - roomHeight) * 0.48));
+    desk = Math.max(232, height - top - 134);
     stage.style.setProperty("--aim-y", (100 * (top + 184) / height) + "%");
     fillPortrait();
     render();

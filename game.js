@@ -5,8 +5,8 @@
   const ui = {
     stage: el("stage"), controls: el("controls"), hits: el("hits"), pips: Array.from(el("pips").children), time: el("time"),
     target: el("target"), combo: el("combo"), hint: el("hint"), action: el("action"),
-    actionText: el("action-text"), actionIcon: el("action-icon"),
-    sound: el("sound"), soundIcon: el("sound-icon"), voice: el("voice"),
+    actionText: el("action-text"),
+    sound: el("sound"), voice: el("voice"),
     result: el("result"), resultTitle: el("result-title"), resultLabel: el("result-label"),
     resultCopy: el("result-copy"), bestHits: el("best-hits"), bestCombo: el("best-combo")
   };
@@ -58,7 +58,6 @@
 
   function updateSound() {
     ui.sound.setAttribute("aria-pressed", String(record.sound));
-    ui.soundIcon.textContent = record.sound ? "◖))" : "◖×";
   }
 
   function readyAudio() {
@@ -247,8 +246,8 @@
     ui.target.hidden = false;
     ui.target.disabled = false;
     ui.controls.dataset.mode = "play";
-    ui.actionText.textContent = "장난감 주먹 발사";
-    ui.actionIcon.textContent = "✹";
+    ui.actionText.textContent = "발사";
+    ui.action.setAttribute("aria-label", "장난감 주먹 발사");
     frame = requestAnimationFrame(animate);
   }
 
@@ -260,7 +259,7 @@
     ui.result.hidden = false;
     ui.action.disabled = false;
     ui.actionText.textContent = "다시 도전";
-    ui.actionIcon.textContent = "↻";
+    ui.action.removeAttribute("aria-label");
   }
 
   function finish(kind) {
