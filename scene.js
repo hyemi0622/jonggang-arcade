@@ -293,6 +293,10 @@
       }
     }
 
+    pen.save();
+    pen.translate(0, top);
+    classroom();
+    pen.restore();
     if (top >= 20) {
       const clockY = Math.max(ceiling + 22, Math.round((top + ceiling) / 2));
       pen.save();
@@ -306,10 +310,6 @@
       line("#525e55", 2, [0, -8, 0, 0, 7, 4]);
       pen.restore();
     }
-    pen.save();
-    pen.translate(0, top);
-    classroom();
-    pen.restore();
     pen = ctx;
   }
 
