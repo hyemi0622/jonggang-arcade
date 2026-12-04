@@ -4,11 +4,11 @@
   const el = (id) => document.getElementById(id);
   const ui = {
     stage: el("stage"), controls: el("controls"), hits: el("hits"), pips: Array.from(el("pips").children), time: el("time"),
-    target: el("target"), combo: el("combo"), action: el("action"),
+    target: el("target"), action: el("action"),
     actionText: el("action-text"),
     sound: el("sound"), voice: el("voice"),
     result: el("result"), resultTitle: el("result-title"), resultLabel: el("result-label"),
-    resultCopy: el("result-copy"), bestHits: el("best-hits"), bestCombo: el("best-combo")
+    resultCopy: el("result-copy")
   };
   const duration = 30000;
   const goal = ui.pips.length;
@@ -16,20 +16,17 @@
   const reloadTime = 175;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const endings = {
-    won: { label: "종강 성공", title: "아이고 종강이야!" },
+    won: { title: "아이고 종강이야!" },
     caught: { label: "기말고사", title: "C-" },
     late: { label: "시간 초과", title: "수업 종료" }
   };
   const storageKey = "jonggang-record-v1";
-  let record = { hits: 0, combo: 0, sound: true };
+  let savedSettings = {};
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved) {
-      if (Number.isInteger(saved.hits) && saved.hits >= 0 && saved.hits <= goal) record.hits = saved.hits;
-      if (Number.isInteger(saved.combo) && saved.combo >= 0 && saved.combo <= goal) record.combo = saved.combo;
-      if (typeof saved.sound === "boolean") record.sound = saved.sound;
-    }
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) savedSettings = saved;
   } catch {}
+  let soundEnabled = savedSettings.sound !== false;
 
   let mode = "intro";
   let looking = false;
@@ -44,25 +41,18 @@
   let heldPointer = null;
   let actionPointerShot = false;
   let shots = 0;
-  let streak = 0;
   let secondsShown = -1;
   let audioContext;
   let voiceBuffer;
   let voiceSource;
 
-  function saveRecord() {
-    try { localStorage.setItem(storageKey, JSON.stringify(record)); } catch {}
-    ui.bestHits.textContent = record.hits;
-    ui.bestCombo.textContent = record.combo;
-  }
-
   function updateSound() {
-    ui.sound.setAttribute("aria-pressed", String(record.sound));
+    ui.sound.setAttribute("aria-pressed", String(soundEnabled));
   }
 
   function readyAudio() {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!record.sound || !AudioContext) return;
+    if (!soundEnabled || !AudioContext) return;
     try {
       if (!audioContext) {
         audioContext = new AudioContext();
@@ -80,7 +70,7 @@
   }
 
   function tone(start, end, type, length) {
-    if (!record.sound || !audioContext || audioContext.state !== "running") return;
+    if (!soundEnabled || !audioContext || audioContext.state !== "running") return;
     const at = audioContext.currentTime;
     const pitch = audioContext.createOscillator();
     const volume = audioContext.createGain();
@@ -105,7 +95,7 @@
   }
 
   function speakEnding() {
-    if (!record.sound) return;
+    if (!soundEnabled) return;
     if (voiceBuffer && audioContext.state === "running") {
       voiceSource = audioContext.createBufferSource();
       voiceSource.buffer = voiceBuffer;
@@ -115,7 +105,7 @@
     }
     try { ui.voice.currentTime = 0; } catch {}
     ui.voice.play().catch(() => {
-      if (mode !== "won" || !record.sound || !window.speechSynthesis) return;
+      if (mode !== "won" || !soundEnabled || !window.speechSynthesis) return;
       const text = new SpeechSynthesisUtterance("아이고 종강이야!");
       text.lang = "ko-KR";
       text.pitch = 0.8;
@@ -136,11 +126,6 @@
     ui.pips.forEach((pip, index) => pip.classList.toggle("on", index < shots));
   }
 
-  function resetCombo() {
-    streak = 0;
-    ui.combo.hidden = true;
-  }
-
   function randomBetween(min, max) {
     return min + Math.random() * (max - min);
   }
@@ -150,11 +135,10 @@
     ui.stage.dataset.look = looking ? "watch" : "board";
     sceneDirty = true;
     if (looking) {
-      resetCombo();
-      phaseEnds = at + randomBetween(510, 1180);
+      phaseEnds = at + randomBetween(380, 1310);
       if (impactAt !== Infinity) finish("caught");
     } else {
-      phaseEnds = at + (shots >= goal / 2 ? randomBetween(470, 1280) : randomBetween(620, 1720));
+      phaseEnds = at + (shots >= goal / 2 ? randomBetween(350, 1400) : randomBetween(400, 1940));
     }
   }
 
@@ -166,22 +150,12 @@
     }
     impact = true;
     shots += 1;
-    streak += 1;
     updateHits();
-    if (streak > 1) {
-      ui.combo.textContent = streak + " COMBO";
-      ui.combo.hidden = false;
-    }
-    if (shots > record.hits || streak > record.combo) {
-      record.hits = Math.max(record.hits, shots);
-      record.combo = Math.max(record.combo, streak);
-      saveRecord();
-    }
     if (shots === goal) {
       finish("won");
       speakEnding();
     } else {
-      tone(450 + streak * 47, 140, "triangle", 0.09);
+      tone(497, 140, "triangle", 0.09);
     }
   }
 
@@ -196,12 +170,10 @@
       else score();
       next = Math.min(phaseEnds, impactAt, roundEnds);
     }
-    if (streak && now - lastShot > 750) resetCombo();
   }
 
   function launch(now) {
     if (mode !== "playing" || pausedAt !== null || now - lastShot < reloadTime) return;
-    if (now - lastShot > 750) resetCombo();
     lastShot = now;
     impactAt = now + flightTime;
     impact = false;
@@ -237,8 +209,7 @@
     sceneDirty = true;
     const now = performance.now();
     roundEnds = now + duration;
-    phaseEnds = now + randomBetween(850, 1450);
-    resetCombo();
+    phaseEnds = now + randomBetween(550, 1750);
     updateHits();
     updateTime(duration);
     ui.result.hidden = true;
@@ -252,7 +223,8 @@
 
   function showResult(kind) {
     ui.result.dataset.kind = kind;
-    ui.resultLabel.textContent = endings[kind].label;
+    ui.resultLabel.textContent = endings[kind].label || "";
+    ui.resultLabel.hidden = !endings[kind].label;
     ui.resultTitle.textContent = endings[kind].title;
     ui.resultCopy.textContent = (kind === "caught" ? "들켰어요!　" : "") + shots + "/" + goal + " 명중";
     ui.result.hidden = false;
@@ -268,7 +240,6 @@
     ui.target.hidden = true;
     ui.action.disabled = true;
     ui.controls.dataset.mode = "replay";
-    resetCombo();
     sceneDirty = true;
     if (kind === "caught") tone(285, 66, "triangle", 0.29);
     const delay = kind === "caught" ? 480 : kind === "won" ? 185 : 0;
@@ -314,11 +285,11 @@
   });
   ui.target.addEventListener("click", keyboardShot);
   ui.sound.addEventListener("click", () => {
-    record.sound = !record.sound;
-    if (record.sound) readyAudio();
+    soundEnabled = !soundEnabled;
+    if (soundEnabled) readyAudio();
     else stopVoice();
     updateSound();
-    saveRecord();
+    try { localStorage.setItem(storageKey, JSON.stringify({ ...savedSettings, sound: soundEnabled })); } catch {}
   });
   document.addEventListener("visibilitychange", () => {
     if (mode !== "playing") return;
@@ -336,8 +307,6 @@
     }
   });
 
-  ui.bestHits.textContent = record.hits;
-  ui.bestCombo.textContent = record.combo;
   updateSound();
   drawClassroom("safe");
 })();

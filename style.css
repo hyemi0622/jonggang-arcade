@@ -16,7 +16,7 @@ button:focus-visible { outline: 2px solid #3e765f; outline-offset: 3px; }
 #scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 .hud {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto 44px;
+  grid-template-columns: minmax(0, 1fr) auto 44px;
   gap: 8px;
   position: absolute;
   z-index: 2;
@@ -24,26 +24,24 @@ button:focus-visible { outline: 2px solid #3e765f; outline-offset: 3px; }
   align-items: center;
   min-height: 61px;
   padding: max(7px, env(safe-area-inset-top)) max(11px, env(safe-area-inset-right)) 7px max(16px, env(safe-area-inset-left));
-  background: #fffffffa;
-  border-bottom: 1px solid #dcded7;
 }
 .hits { width: min(100%, 152px); }
 .hud-line { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; }
-.hud-line > span { color: #4d5650; font-size: 12px; font-weight: 700; }
+.hud-line > span { color: #35433b; font-size: 13px; font-weight: 800; }
 .hud strong { font-size: 17px; font-weight: 770; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hud small { color: #5f675f; font-size: 12px; font-weight: 600; }
 .pips { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 2px; margin-top: 4px; }
-.pips i { height: 3px; background: #e0e4df; }
+.pips i { height: 4px; background: #b2b9ad; }
 .pips i.on { background: #365e49; }
-.time { border-left: 1px solid #e2e5df; padding-left: 8px; }
+.time { padding-inline: 3px; }
+.time strong { font-size: clamp(27px, 8.5vw, 33px); font-weight: 850; line-height: 1; }
+.time small { margin-left: 2px; font-size: 14px; }
 .time strong.low { color: #a63638; }
-.sound { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 3px; background: #f3f4f0; cursor: pointer; }
+.sound { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 3px; background: transparent; cursor: pointer; }
 .speaker { position: relative; display: block; width: 21px; height: 18px; }
 .speaker::before { content: ""; position: absolute; left: 2px; top: 3px; width: 11px; height: 12px; background: currentColor; clip-path: polygon(0 30%, 33% 30%, 95% 0, 95% 100%, 33% 70%, 0 70%); }
 .speaker::after { content: ""; position: absolute; right: 0; top: 4px; width: 6px; height: 10px; border-right: 2px solid; border-radius: 50%; }
 .sound[aria-pressed="false"] .speaker::after { width: 2px; height: 13px; top: 2px; right: 3px; border: 0; border-radius: 0; background: currentColor; transform: rotate(38deg); }
-.feedback { position: absolute; inset: max(67px, calc(env(safe-area-inset-top) + 64px)) 12px auto auto; z-index: 1; pointer-events: none; }
-.combo { background: #ffffffeb; border: 1px solid #c3cec1; color: #254b36; padding: 4px 7px; font-size: 13px; font-weight: 830; }
 .target {
   display: grid;
   place-items: center;
@@ -72,8 +70,6 @@ button:focus-visible { outline: 2px solid #3e765f; outline-offset: 3px; }
   justify-content: center;
   align-items: center;
   padding: 5px max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-  border-top: 1px solid #d4d9d1;
-  background: #fffffffa;
 }
 .action {
   width: min(62%, 210px);
@@ -91,8 +87,6 @@ button:focus-visible { outline: 2px solid #3e765f; outline-offset: 3px; }
 .action:active { transform: translateY(1px); background: #284235; box-shadow: inset 0 1px #527465; }
 .action:disabled { opacity: .48; cursor: default; }
 .controls[data-mode="play"] .action { font-size: 16px; }
-.best { display: grid; gap: 2px; margin: 0 2px; color: #525c55; font-size: 11px; line-height: 1.25; font-weight: 620; white-space: nowrap; }
-.best strong { color: #27382c; font-variant-numeric: tabular-nums; }
 
 .result { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; padding: 65px 19px 79px; background: #29342e73; }
 .result-card { display: grid; gap: 8px; min-width: min(254px, 100%); max-width: 100%; padding: 20px 15px; text-align: center; background: #fff; border: 1px solid #c4cbc0; box-shadow: 0 10px 26px #20261f35; }
