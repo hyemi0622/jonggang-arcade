@@ -105,6 +105,9 @@ button:focus-visible { outline: 2px solid #3e765f; outline-offset: 3px; }
 .controls[data-mode="play"] .action { font-size: 16px; }
 
 .result { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; padding: 65px 19px 79px; background: #29342e73; }
+.result-stack { display: grid; justify-items: center; width: min(100%, 325px); gap: 16px; }
+.result-stack .retry { width: min(100%, 172px); min-height: 44px; }
+.result[data-kind="caught"] .result-stack { gap: 20px; }
 .result-card { display: grid; gap: 8px; min-width: min(254px, 100%); max-width: 100%; padding: 20px 15px; text-align: center; background: #fff; border: 1px solid #c4cbc0; box-shadow: 0 10px 26px #20261f35; }
 .result-label { color: #364f3d; font-size: 13px; font-weight: 820; }
 .result-card strong { font-size: clamp(26px, 7.6vw, 41px); line-height: 1.18; letter-spacing: -.025em; }
@@ -157,6 +160,7 @@ button:focus-visible { outline: 2px solid #3e765f; outline-offset: 3px; }
 .stage[data-compact] .target i { width: 25px; height: 25px; }
 .stage[data-compact] .target i::after { inset: 9px; }
 .stage[data-compact] .action { width: min(52%, 170px); min-height: 44px; font-size: 14px; }
+.stage[data-compact] .result-stack .retry { width: min(100%, 156px); }
 .stage[data-compact] .result-card { min-width: min(225px, 100%); padding-inline: 12px; }
 .stage[data-compact] .result-card strong { font-size: clamp(22px, 7vw, 27px); }
 .stage[data-compact] .result[data-kind="caught"] .result-card strong { font-size: 49px; }

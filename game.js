@@ -5,7 +5,7 @@
   const ui = {
     stage: el("stage"), controls: el("controls"), hits: el("hits"), pips: Array.from(el("pips").children), time: el("time"),
     target: el("target"), action: el("action"),
-    actionText: el("action-text"),
+    actionText: el("action-text"), retry: el("retry"),
     sound: el("sound"), voice: el("voice"), music: el("music"),
     result: el("result"), resultTitle: el("result-title"), resultLabel: el("result-label"),
     resultCopy: el("result-copy")
@@ -39,7 +39,6 @@
   let frame = 0;
   let pausedAt = null;
   let heldPointer = null;
-  let actionPointerShot = false;
   let shots = 0;
   let secondsShown = -1;
   let audioContext;
@@ -226,6 +225,7 @@
     ui.target.hidden = false;
     ui.target.disabled = false;
     ui.controls.dataset.mode = "play";
+    ui.controls.hidden = false;
     ui.actionText.textContent = "발사";
     ui.action.setAttribute("aria-label", "장난감 주먹 발사");
     frame = requestAnimationFrame(animate);
@@ -238,9 +238,7 @@
     ui.resultTitle.textContent = endings[kind].title;
     ui.resultCopy.textContent = (kind === "caught" ? "들켰어요!　" : "") + shots + "/" + goal + " 명중";
     ui.result.hidden = false;
-    ui.action.disabled = false;
-    ui.actionText.textContent = "다시 도전";
-    ui.action.removeAttribute("aria-label");
+    ui.retry.focus({ preventScroll: true });
   }
 
   function finish(kind) {
@@ -249,8 +247,7 @@
     impactAt = Infinity;
     heldPointer = null;
     ui.target.hidden = true;
-    ui.action.disabled = true;
-    ui.controls.dataset.mode = "replay";
+    ui.controls.hidden = true;
     sceneDirty = true;
     if (kind === "caught") tone(285, 66, "triangle", 0.29);
     const delay = kind === "caught" ? 480 : kind === "won" ? 185 : 0;
@@ -259,7 +256,6 @@
 
   function beginHold(event) {
     if (!event.isPrimary || event.button !== 0) return;
-    if (event.currentTarget === ui.action) actionPointerShot = mode === "playing";
     if (mode !== "playing") return;
     syncMusic();
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -289,12 +285,12 @@
   document.addEventListener("pointerup", endHold);
   document.addEventListener("pointercancel", endHold);
   ui.action.addEventListener("click", (event) => {
-    if (event.detail !== 0 && actionPointerShot) {
-      actionPointerShot = false;
-      return;
-    }
     if (mode === "playing") keyboardShot(event);
-    else if (mode === "intro" || !ui.result.hidden) start();
+    else if (mode === "intro") start();
+  });
+  ui.retry.addEventListener("click", (event) => {
+    start();
+    if (event.detail === 0) ui.action.focus({ preventScroll: true });
   });
   ui.target.addEventListener("click", keyboardShot);
   ui.sound.addEventListener("click", () => {
