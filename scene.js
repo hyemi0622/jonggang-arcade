@@ -340,7 +340,7 @@
     canvas.height = height;
     backdrop.height = height;
     backdrop.dataset.ready = "yes";
-    const foregroundHeight = 144;
+    const foregroundHeight = 166;
     const aisle = Math.min(53, 34 + Math.max(0, Math.round((height - 550) * 0.11)));
     top = Math.max(0, height - foregroundHeight - 205 - aisle);
     desk = Math.max(232, height - top - foregroundHeight);
