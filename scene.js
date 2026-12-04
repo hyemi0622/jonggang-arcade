@@ -277,21 +277,28 @@
     const height = canvas.height;
     pen = bg;
     box(0, 0, width, height, "#f7f5ed");
-    if (top > 6) {
-      shape("#e9eae1", [0, 0, 368, 0, 368, top - 5, 325, top + 2, 45, top + 2, 0, top - 5]);
+    const ceiling = Math.min(top - 3, Math.round(height * 0.31));
+    if (ceiling > 6) {
+      shape("#e9eae1", [0, 0, 368, 0, 368, ceiling - 5, 325, ceiling + 2, 45, ceiling + 2, 0, ceiling - 5]);
       for (const x of [42, 276]) {
-        const y = Math.max(5, Math.round(top * 0.54));
+        const y = Math.max(5, Math.round(ceiling * 0.54));
         shape("#c5c9be", [x - 5, y - 4, x + 52, y - 4, x + 58, y + 7, x - 10, y + 7]);
         box(x, y, 48, 3, "#eff0e8");
         box(x + 4, y, 39, 2, "#fffdf0");
       }
-      box(0, top - 5, width, 5, "#dadcd0");
+      box(0, ceiling - 5, width, 5, "#dadcd0");
       // Ceiling seams follow the angle of the room.
       for (const x of [13, 119, 248, 348]) {
-        line("#d2d7cb", 1, [x, 0, Math.round(x * .91 + 17), top - 5]);
+        line("#d2d7cb", 1, [x, 0, Math.round(x * .91 + 17), ceiling - 5]);
       }
     }
 
+    if (top - ceiling >= 35) {
+      const clockY = Math.round((top + ceiling) / 2);
+      shape("#8c9282", [175, clockY - 11, 189, clockY - 11, 194, clockY - 6, 194, clockY + 6, 189, clockY + 11, 175, clockY + 11, 170, clockY + 6, 170, clockY - 6]);
+      shape("#fffdf0", [176, clockY - 9, 188, clockY - 9, 192, clockY - 5, 192, clockY + 5, 188, clockY + 9, 176, clockY + 9, 172, clockY + 5, 172, clockY - 5]);
+      line("#525e55", 2, [182, clockY - 5, 182, clockY, 187, clockY + 2]);
+    }
     pen.save();
     pen.translate(0, top);
     classroom();
@@ -333,8 +340,10 @@
     canvas.height = height;
     backdrop.height = height;
     backdrop.dataset.ready = "yes";
-    top = Math.min(182, Math.round((height - roomHeight) * 0.48));
-    desk = Math.max(232, height - top - 144);
+    const foregroundHeight = 144;
+    const aisle = Math.min(53, 34 + Math.max(0, Math.round((height - 550) * 0.11)));
+    top = Math.max(0, height - foregroundHeight - 205 - aisle);
+    desk = Math.max(232, height - top - foregroundHeight);
     stage.style.setProperty("--aim-y", (100 * (top + 184) / height) + "%");
     fillPortrait();
     render();

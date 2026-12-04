@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="교수님이 칠판을 볼 때 정강이를 콕! 열 번 성공하면 아이고 종강이야!">
+  <meta name="description" content="교수님이 칠판을 볼 때 정강이를 콕! 스무 번 성공하면 아이고 종강이야!">
   <meta property="og:type" content="website">
   <meta property="og:title" content="아이고, 종강이야!">
-  <meta property="og:description" content="칠판을 볼 때만 콕! 10번 성공하면 종강, 들키면 C-.">
+  <meta property="og:description" content="칠판을 볼 때만 콕! 20번 성공하면 종강, 들키면 C-.">
   <title>아이고, 종강이야!</title>
-  <link rel="stylesheet" href="./style.css?v=9">
-  <script src="./scene.js?v=9" defer></script>
-  <script src="./game.js?v=9" defer></script>
+  <link rel="stylesheet" href="./style.css?v=10">
+  <script src="./scene.js?v=10" defer></script>
+  <script src="./game.js?v=10" defer></script>
 </head>
 <body>
   <main class="cabinet" aria-label="아이고, 종강이야! 게임">
@@ -19,9 +19,10 @@
       <canvas id="scene" width="368" height="420" aria-hidden="true"></canvas>
       <section class="hud" aria-label="게임 기록">
         <div class="hits">
-          <div class="hud-line"><span>명중</span><strong><span id="hits">0</span><small> / 10</small></strong></div>
-          <div id="pips" class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="hud-line"><span>명중</span><strong><span id="hits">0</span><small> / 20</small></strong></div>
+          <div id="pips" class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
+        <p class="best"><span>최고 <strong id="best-hits">0</strong>/20</span><span>콤보 <strong id="best-combo">0</strong></span></p>
         <div class="time"><strong id="time">30<small>초</small></strong></div>
         <button type="button" class="sound" id="sound" aria-label="게임 소리" aria-pressed="true"><span aria-hidden="true" class="speaker"></span></button>
       </section>
@@ -33,7 +34,6 @@
         <button type="button" id="action" class="action">
           <span id="action-text">수업 시작</span>
         </button>
-        <p class="best">최고 명중 <strong id="best-hits">0</strong>/10 <span aria-hidden="true">·</span> 최고 콤보 <strong id="best-combo">0</strong></p>
       </div>
       <div id="result" class="result" role="status" hidden>
         <div class="result-card">

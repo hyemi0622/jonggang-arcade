@@ -154,7 +154,7 @@
       phaseEnds = at + randomBetween(510, 1180);
       if (impactAt !== Infinity) finish("caught");
     } else {
-      phaseEnds = at + (shots >= 6 ? randomBetween(490, 1350) : randomBetween(650, 1790));
+      phaseEnds = at + (shots >= goal / 2 ? randomBetween(470, 1280) : randomBetween(620, 1720));
     }
   }
 
@@ -237,7 +237,7 @@
     sceneDirty = true;
     const now = performance.now();
     roundEnds = now + duration;
-    phaseEnds = now + randomBetween(900, 1500);
+    phaseEnds = now + randomBetween(850, 1450);
     resetCombo();
     updateHits();
     updateTime(duration);
