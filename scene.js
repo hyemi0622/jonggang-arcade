@@ -4,10 +4,11 @@
   const canvas = document.getElementById("scene");
   const ctx = canvas.getContext("2d");
   const width = canvas.width;
-  const height = canvas.height;
+  const stage = document.getElementById("stage");
+  const roomHeight = 263;
+  let top = 0;
   const backdrop = document.createElement("canvas");
   backdrop.width = width;
-  backdrop.height = height;
   const bg = backdrop.getContext("2d");
   let pen = bg;
 
@@ -35,7 +36,7 @@
   }
 
   function classroom() {
-    box(0, 0, width, height, "#51436a");
+    box(0, 0, width, roomHeight, "#51436a");
     box(0, 35, width, 7, "#655376");
     box(0, 144, width, 28, "#3d3256");
     box(0, 147, width, 3, "#6a5476");
@@ -222,15 +223,92 @@
     pen.restore();
   }
 
-  classroom();
-  pen = ctx;
-  window.drawClassroom = (look, hitAge = Infinity) => {
+  function fillPortrait() {
+    const height = canvas.height;
+    pen = bg;
+    box(0, 0, width, height, "#51436a");
+    if (top > 6) {
+      shape("#392e53", [0, 0, 368, 0, 368, top - 5, 325, top + 2, 45, top + 2, 0, top - 5]);
+      for (const x of [42, 276]) {
+        const y = Math.max(5, Math.round(top * 0.54));
+        shape("#2c243f", [x - 5, y - 4, x + 52, y - 4, x + 58, y + 7, x - 10, y + 7]);
+        box(x, y, 48, 3, "#bba3bd");
+        box(x + 4, y, 39, 2, "#eed0b9");
+      }
+      box(0, top - 5, width, 5, "#68527a");
+    }
+
+    pen.save();
+    pen.translate(0, top);
+    classroom();
+    const depth = height - top - roomHeight;
+    if (depth > 0) {
+      shape("#644964", [0, 262, 368, 262, 368, roomHeight + depth, 0, roomHeight + depth]);
+      shape("#775770", [128, 262, 277, 262, 251, roomHeight + depth, 158, roomHeight + depth]);
+      for (const x of [138, 181, 223, 267]) {
+        line("#60455e", 1, [x, 262, 203 + (x - 203) * 1.25, roomHeight + depth]);
+      }
+      for (let y = 279; y < roomHeight + depth; y += 25) box(0, y, width, 1, "#583e59");
+      shape("#2e243e", [0, 259, 125, 259, 127, 278, 107, 296, 0, 296]);
+      shape("#513a56", [0, 263, 119, 263, 118, 275, 106, 284, 0, 284]);
+      shape("#30233c", [276, 258, 368, 258, 368, 298, 298, 298, 285, 285]);
+      shape("#5e4059", [281, 262, 368, 262, 368, 286, 301, 286, 290, 277]);
+    }
+    pen.restore();
+    pen = ctx;
+  }
+
+  let pose = { look: "safe", age: Infinity, impact: false, caught: false };
+  function render() {
+    const { look, age, impact, caught } = pose;
     ctx.drawImage(backdrop, 0, 0);
-    const extension = hitAge < 240 ? Math.max(0, Math.min(1, hitAge / 55, (240 - hitAge) / 100)) : 0;
-    professor(look, hitAge >= 50 && hitAge < 200 ? 3 : 0);
+    pen.save();
+    pen.translate(0, top);
+    const extension = age < 187 ? Math.max(0, Math.min(1, age / 79, (187 - age) / 97)) : 0;
+    professor(look, impact && age >= 88 && age < 158 ? 3 : 0);
     foreground();
     launcher(extension);
-    if (hitAge >= 40 && hitAge < 170) spark(hitAge < 105 ? 1 : 0.65);
-    if (look === "watch") box(0, 0, width, height, "#ff41601c");
+    if (impact && age >= 88 && age < 175) {
+      spark(age < 124 ? 1 : 0.67);
+      pen.font = '900 17px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+      pen.fillStyle = "#281d34";
+      pen.fillText("콕!", 232, 174);
+      pen.fillStyle = "#ffe58b";
+      pen.fillText("콕!", 231, 172);
+    }
+    if (caught) {
+      box(0, -top, width, canvas.height, "#ff41602a");
+      shape("#281c33", [221, 46, 242, 43, 252, 52, 248, 66, 234, 68, 222, 76, 224, 65, 218, 59]);
+      shape("#ffdb83", [224, 49, 241, 46, 248, 53, 245, 63, 233, 64, 226, 70, 228, 63, 221, 58]);
+      box(233, 49, 4, 8, "#512d4c");
+      box(233, 59, 4, 3, "#512d4c");
+    }
+    pen.restore();
+  }
+
+  function sizeScene() {
+    const height = Math.max(roomHeight, Math.min(950, Math.round(stage.clientHeight * width / Math.max(1, stage.clientWidth))));
+    if (height === backdrop.height && backdrop.dataset.ready) return;
+    canvas.height = height;
+    backdrop.height = height;
+    backdrop.dataset.ready = "yes";
+    top = Math.min(190, Math.round((height - roomHeight) * 0.42));
+    stage.style.setProperty("--aim-y", (100 * (top + 184) / height) + "%");
+    fillPortrait();
+    render();
+  }
+
+  function sizeScreen() {
+    const height = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    document.documentElement.style.setProperty("--screen-height", Math.floor(height) + "px");
+    sizeScene();
+  }
+
+  window.drawClassroom = (look, age = Infinity, impact = false, caught = false) => {
+    pose = { look, age, impact, caught };
+    render();
   };
+  sizeScreen();
+  window.addEventListener("resize", sizeScreen);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", sizeScreen);
 })();
